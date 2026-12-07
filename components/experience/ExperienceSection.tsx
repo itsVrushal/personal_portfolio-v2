@@ -39,7 +39,7 @@ export default function ExperienceSection() {
               const panelId = `experience-detail-${index}`;
 
               return (
-                <div
+                <article
                   key={index}
                   className="border-b border-border last:border-b-0"
                 >
@@ -89,18 +89,26 @@ export default function ExperienceSection() {
                       </button>
                     </div>
 
-                    {isOpen && (
-                      <ul id={panelId} className="flex flex-col gap-3 mt-5 max-w-[75ch]">
-                        {exp.description.map((item, i) => (
-                          <li key={i} className="flex items-start text-text-lo text-sm leading-relaxed">
-                            <span className="text-accent mr-3 mt-1.5 opacity-60 text-xs" aria-hidden="true">▹</span>
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
+                    {/* Keep details in the SSR DOM via grid-rows collapse so crawlers index all bullet points */}
+                    <div
+                      id={panelId}
+                      className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+                        isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                      }`}
+                    >
+                      <div className="overflow-hidden min-h-0">
+                        <ul className="flex flex-col gap-3 pt-5 max-w-[75ch]">
+                          {exp.description.map((item, i) => (
+                            <li key={i} className="flex items-start text-text-lo text-sm leading-relaxed">
+                              <span className="text-accent mr-3 mt-1.5 opacity-60 text-xs" aria-hidden="true">▹</span>
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
                   </motion.div>
-                </div>
+                </article>
               );
             })}
           </div>

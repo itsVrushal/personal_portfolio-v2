@@ -72,25 +72,25 @@ export default function StackSection() {
           {skillGroups.map((group, index) => (
             <motion.div
               key={group.label}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ x: -20 }}
+              whileInView={{ x: 0 }}
               viewport={{ once: true, margin: "-5%" }}
               transition={{ duration: 0.5, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="grid grid-cols-1 md:grid-cols-[220px_1fr] gap-4 md:gap-8 items-start"
             >
               <div className="md:pt-1">
-                <span className={`inline-flex items-center gap-2 font-syne text-sm font-bold px-3.5 py-1.5 rounded-xl backdrop-blur-md border shadow-[0_2px_8px_var(--shadow-warm-soft)] ${group.badgeColor}`}>
+                <h3 className={`inline-flex items-center gap-2 font-syne text-sm font-bold px-3.5 py-1.5 rounded-xl backdrop-blur-md border shadow-[0_2px_8px_var(--shadow-warm-soft)] ${group.badgeColor}`}>
                   <span className={`w-2 h-2 rounded-full ${group.dotColor}`} aria-hidden="true" />
                   {group.label}
-                </span>
+                </h3>
               </div>
 
               <div className="flex flex-wrap gap-3">
                 {group.items.map((skill, skillIdx) => (
                   <motion.span
                     key={skill}
-                    initial={{ opacity: 0, y: 8, scale: 0.92 }}
-                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    initial={{ y: 8, scale: 0.92 }}
+                    whileInView={{ y: 0, scale: 1 }}
                     viewport={{ once: true }}
                     transition={{
                       duration: 0.35,

@@ -184,7 +184,7 @@ export default function ProjectsSection() {
                     <GlassCard className="p-8 md:p-10 h-full min-w-0 flex flex-col group overflow-hidden relative">
                     <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-                    <div className="flex flex-col min-w-0">
+                    <article className="flex flex-col min-w-0">
                       <h3 className="font-syne text-2xl font-bold text-text-hi">
                         {project.name}
                       </h3>
@@ -256,28 +256,25 @@ export default function ProjectsSection() {
                         )}
                       </div>
 
-                      <AnimatePresence initial={false}>
-                        {isOpen && (
-                          <motion.div
-                            key="panel"
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                            className="overflow-hidden"
-                          >
-                            <ul id={panelId} className="flex flex-col gap-2.5 pt-5">
-                              {project.description.map((item, i) => (
-                                <li key={i} className="flex items-start text-text-lo text-sm leading-relaxed">
-                                  <span className="text-accent mr-3 mt-1.5 opacity-60 text-xs" aria-hidden="true">▹</span>
-                                  <span>{item}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
+                      {/* Keep project details in SSR DOM via grid-rows collapse so crawlers index every bullet */}
+                      <div
+                        id={panelId}
+                        className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+                          isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                        }`}
+                      >
+                        <div className="overflow-hidden min-h-0">
+                          <ul className="flex flex-col gap-2.5 pt-5">
+                            {project.description.map((item, i) => (
+                              <li key={i} className="flex items-start text-text-lo text-sm leading-relaxed">
+                                <span className="text-accent mr-3 mt-1.5 opacity-60 text-xs" aria-hidden="true">▹</span>
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    </article>
                   </GlassCard>
                 </ParallaxCard>
               </motion.div>

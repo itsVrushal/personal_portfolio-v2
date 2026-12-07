@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { createPortal } from "react-dom";
 import { useTimeOfDay } from "@/lib/useTimeOfDay";
 
 const links = [
@@ -32,15 +31,6 @@ function useActiveSection() {
   return activeSection;
 }
 
-function useMounted(delay = 0) {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    const t = setTimeout(() => setMounted(true), delay);
-    return () => clearTimeout(t);
-  }, [delay]);
-  return mounted;
-}
-
 // Spring configs
 const dotSpring   = { type: "spring", stiffness: 380, damping: 22, mass: 0.8 } as const;
 const labelSpring = { type: "spring", stiffness: 300, damping: 24, mass: 0.6 } as const;
@@ -48,13 +38,10 @@ const labelSpring = { type: "spring", stiffness: 300, damping: 24, mass: 0.6 } a
 export default function Navbar() {
   const activeSection = useActiveSection();
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
-  const mounted = useMounted(700);
   const { isNight } = useTimeOfDay();
 
-  if (!mounted) return null;
-
-  const content = (
-    <>
+  return (
+    <header>
       {/* ── Logo ─────────────────────────────────────────────── */}
       <a
         href="#home"
@@ -79,8 +66,8 @@ export default function Navbar() {
         }}
       >
         <motion.nav
-          initial={{ opacity: 0, x: -24 }}
-          animate={{ opacity: 1, x: 0 }}
+          initial={{ x: -24 }}
+          animate={{ x: 0 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           aria-label="Side navigation"
           style={{
@@ -180,8 +167,6 @@ export default function Navbar() {
           })}
         </motion.nav>
       </div>
-    </>
+    </header>
   );
-
-  return createPortal(content, document.body);
 }

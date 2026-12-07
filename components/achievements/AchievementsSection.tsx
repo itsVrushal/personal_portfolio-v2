@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import GlassCard from "../ui/GlassCard";
 import ParallaxCard from "../ui/ParallaxCard";
-import { achievements } from "@/lib/data";
+import { achievements, publications, patents } from "@/lib/data";
 import { use3DScroll } from "@/lib/use3DScroll";
 import { useTimeOfDay } from "@/lib/useTimeOfDay";
 
@@ -109,8 +109,8 @@ export default function AchievementsSection() {
           {achievements.map((item, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, rotateY: 8, scale: 0.95 }}
-              whileInView={{ opacity: 1, rotateY: 0, scale: 1 }}
+              initial={{ rotateY: 8, scale: 0.95 }}
+              whileInView={{ rotateY: 0, scale: 1 }}
               viewport={{ once: true, margin: "-5%" }}
               transition={{
                 duration: 0.6,
@@ -125,7 +125,7 @@ export default function AchievementsSection() {
                 className="h-full flex flex-col"
               >
                 <GlassCard className="p-6 md:p-7 h-full flex items-center gap-5 group overflow-hidden relative">
-                  <div className="w-11 h-11 rounded-xl bg-accent-dim border border-accent/20 flex items-center justify-center text-accent flex-shrink-0 shadow-sm group-hover:scale-105 group-hover:border-accent/40 transition-[transform,border-color] duration-300">
+                  <div className="w-11 h-11 rounded-xl bg-accent-dim border border-accent/20 flex items-center justify-center text-accent flex-shrink-0 shadow-sm group-hover:scale-105 group-hover:border-accent/40 transition-[transform,border-color] duration-300" aria-hidden="true">
                     <MilestoneIcon index={index} />
                   </div>
                   <div className="flex-grow">
@@ -136,6 +136,43 @@ export default function AchievementsSection() {
                 </GlassCard>
               </ParallaxCard>
             </motion.div>
+          ))}
+        </div>
+
+        {/* Publications & Patents — explicit structured records for crawlers and visitors */}
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+          {publications.map((pub) => (
+            <ParallaxCard key={pub.title} offset={20} className="h-full flex flex-col">
+              <GlassCard className="p-6 md:p-7 h-full flex flex-col justify-between gap-3">
+                <div>
+                  <div className="font-sans text-xs font-bold text-accent mb-2">
+                    Publication · {pub.role}
+                  </div>
+                  <h3 className="font-syne text-lg font-bold text-text-hi mb-1.5">
+                    {pub.title}
+                  </h3>
+                  <p className="font-sans text-xs text-text-lo mb-3">{pub.venue}</p>
+                </div>
+                <p className="text-text-lo text-sm leading-relaxed">{pub.description}</p>
+              </GlassCard>
+            </ParallaxCard>
+          ))}
+
+          {patents.map((pat) => (
+            <ParallaxCard key={pat.title} offset={20} className="h-full flex flex-col">
+              <GlassCard className="p-6 md:p-7 h-full flex flex-col justify-between gap-3">
+                <div>
+                  <div className="font-sans text-xs font-bold text-accent mb-2">
+                    Patent · {pat.role}
+                  </div>
+                  <h3 className="font-syne text-lg font-bold text-text-hi mb-1.5">
+                    {pat.title}
+                  </h3>
+                  <p className="font-sans text-xs text-text-lo mb-3">{pat.status}</p>
+                </div>
+                <p className="text-text-lo text-sm leading-relaxed">{pat.description}</p>
+              </GlassCard>
+            </ParallaxCard>
           ))}
         </div>
       </div>

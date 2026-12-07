@@ -1,33 +1,25 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { useRef, useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import GlassCard from "../ui/GlassCard";
 import ParallaxCard from "../ui/ParallaxCard";
 import { education, projects, experience } from "@/lib/data";
 import { use3DScroll } from "@/lib/use3DScroll";
 import { useTimeOfDay } from "@/lib/useTimeOfDay";
 
-function Counter({ from = 0, to, duration = 1.2 }: { from?: number; to: number; duration?: number }) {
-  const [count, setCount] = useState(from);
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
-
-  useEffect(() => {
-    if (!isInView) return;
-    let startTimestamp: number;
-    const step = (timestamp: number) => {
-      if (!startTimestamp) startTimestamp = timestamp;
-      const progress = Math.min((timestamp - startTimestamp) / (duration * 1000), 1);
-      const currentCount = progress * (to - from) + from;
-      setCount(to % 1 !== 0 ? Number(currentCount.toFixed(2)) : Math.floor(currentCount));
-      if (progress < 1) window.requestAnimationFrame(step);
-      else setCount(to);
-    };
-    window.requestAnimationFrame(step);
-  }, [isInView, from, to, duration]);
-
-  return <span ref={ref}>{count}</span>;
+function StatValue({ value }: { value: string | number }) {
+  // Always render the authoritative value in SSR HTML and initial DOM so crawlers never read 0.
+  return (
+    <motion.span
+      className="inline-block"
+      initial={{ y: 8 }}
+      whileInView={{ y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {value}
+    </motion.span>
+  );
 }
 
 export default function AboutSection() {
@@ -48,7 +40,7 @@ export default function AboutSection() {
           <GlassCard className="p-8 min-h-[320px] flex flex-col justify-center">
             <div className="mb-10">
               <div className="font-syne text-6xl lg:text-8xl font-bold text-text-hi">
-                <Counter to={parseFloat(education.cgpa)} />
+                <StatValue value={education.cgpa} />
               </div>
               <div className="font-sans text-sm text-accent mt-2">
                 Cumulative GPA
@@ -58,7 +50,7 @@ export default function AboutSection() {
             <div className="grid grid-cols-2 gap-8">
               <div>
                 <div className="font-syne text-4xl lg:text-5xl font-bold text-text-hi">
-                  <Counter to={experience.years} />+
+                  <StatValue value={experience.years} />+
                 </div>
                 <div className="font-sans text-xs text-text-lo mt-2">
                   Years of Total Experience
@@ -66,7 +58,7 @@ export default function AboutSection() {
               </div>
               <div>
                 <div className="font-syne text-4xl lg:text-5xl font-bold text-text-hi">
-                  <Counter to={projects.length} />+
+                  <StatValue value={projects.length} />+
                 </div>
                 <div className="font-sans text-xs text-text-lo mt-2">
                   Major Projects

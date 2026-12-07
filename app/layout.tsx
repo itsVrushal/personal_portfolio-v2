@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Syne, DM_Mono } from "next/font/google";
 import "./globals.css";
+import { personalInfo, education } from "@/lib/data";
+import { SITE_URL, getAllSkills } from "@/lib/seo";
 
 const syne = Syne({
   variable: "--font-syne",
@@ -13,9 +15,73 @@ const dmMono = DM_Mono({
   subsets: ["latin"],
 });
 
+const metaTitle = `${personalInfo.name} | ${personalInfo.title}`;
+const metaDescription = `${personalInfo.name} is an ${personalInfo.title} based in Pune, India (${education.degree}, CGPA ${education.cgpa}). Experience at AutonexAI360 and PTC Pune building multi-agent AI orchestration, Hybrid RAG, Redis semantic caching (801× speedup), edge AI, and computer vision systems. Published in Springer LNNS with a granted patent.`;
+
 export const metadata: Metadata = {
-  title: "Vrushal Patil | AI & Systems Developer",
-  description: "Personal portfolio of Vrushal Patil, AI & Systems Developer based in Pune, India.",
+  metadataBase: new URL(SITE_URL),
+  title: metaTitle,
+  description: metaDescription,
+  keywords: [
+    personalInfo.name,
+    "itsVrushal",
+    "AI & Systems Developer",
+    "AI Engineer",
+    "ML Developer",
+    "Agentic AI",
+    "Multi-Agent Orchestration",
+    "LangChain",
+    "Model Context Protocol",
+    "MCP",
+    "Hybrid RAG",
+    "Semantic Caching",
+    "Edge AI",
+    "Computer Vision",
+    "YOLOv8",
+    "Rust Leptos WebAssembly",
+    "Go HTMX",
+    "Pune India",
+    ...getAllSkills().slice(0, 20),
+  ],
+  authors: [{ name: personalInfo.name, url: SITE_URL }],
+  creator: personalInfo.name,
+  publisher: personalInfo.name,
+  alternates: {
+    canonical: "/",
+    types: {
+      "text/plain": "/llms.txt",
+      "text/markdown": "/llms-full.txt",
+    },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    nocache: false,
+    googleBot: {
+      index: true,
+      follow: true,
+      noimageindex: false,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
+  openGraph: {
+    type: "profile",
+    url: SITE_URL,
+    title: metaTitle,
+    description: metaDescription,
+    siteName: `${personalInfo.name} Portfolio`,
+    locale: "en_US",
+    firstName: "Vrushal",
+    lastName: "Patil",
+    username: "itsVrushal",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: metaTitle,
+    description: metaDescription,
+  },
   verification: {
     google: "6X3FEyhlcgVnaZNiE2apDWtadWFd6JJvV11rQzCkGbs",
   },

@@ -72,8 +72,10 @@ export default function HeroSection() {
                 transformStyle: "preserve-3d",
               }}
             >
+              <span className="sr-only">Vrushal Patil</span>
               {/* VRUSHAL — letter-by-letter 3D tilt roll */}
               <span
+                aria-hidden="true"
                 style={{
                   display: "inline-flex",
                   color: isNight ? "#ffffff" : "var(--text-hi)",
@@ -104,10 +106,10 @@ export default function HeroSection() {
                     {char}
                   </motion.span>
                 ))}
-              </span>
-
+              </span>{" "}
               {/* PATIL — 3D slide down emergence */}
               <span
+                aria-hidden="true"
                 style={{
                   display: "inline-flex",
                   WebkitTextStroke: isNight ? "2px rgba(255, 255, 255, 0.92)" : "2px var(--text-hi)",

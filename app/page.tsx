@@ -16,17 +16,19 @@ import ContactSection from "@/components/contact/ContactSection";
 import LoadingScreen from "@/components/ui/LoadingScreen";
 import { TimeProvider } from "@/lib/useTimeOfDay";
 import { siteConfig } from "@/lib/config";
-
-export const dynamic = "force-dynamic";
+import { buildJsonLd } from "@/lib/seo";
 
 export default function Home() {
-  const now = new Date();
-  const initialHour = Number(
-    (now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600).toFixed(4)
-  );
+  const jsonLd = buildJsonLd();
 
   return (
-    <TimeProvider initialHour={initialHour}>
+    <TimeProvider initialHour={12}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       {/* Cinematic loader — unmounts after 1.8s */}
       <LoadingScreen />
 
