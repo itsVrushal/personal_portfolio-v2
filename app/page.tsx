@@ -1,76 +1,36 @@
-import BackgroundParticles from "@/components/ui/BackgroundParticles";
-import CelestialBodies from "@/components/ui/CelestialBodies";
-import CircularBird from "@/components/ui/CircularBird";
-import FixedBackground from "@/components/ui/FixedBackground";
-import LivingLandscape from "@/components/ui/LivingLandscape";
-import SmoothScroll from "@/components/ui/SmoothScroll";
-import TimeScrubber from "@/components/ui/TimeScrubber";
-import Navbar from "@/components/nav/Navbar";
-import HeroSection from "@/components/hero/HeroSection";
-import AboutSection from "@/components/about/AboutSection";
-import ExperienceSection from "@/components/experience/ExperienceSection";
-import ProjectsSection from "@/components/projects/ProjectsSection";
-import StackSection from "@/components/stack/StackSection";
-import AchievementsSection from "@/components/achievements/AchievementsSection";
-import ContactSection from "@/components/contact/ContactSection";
-import LoadingScreen from "@/components/ui/LoadingScreen";
-import { TimeProvider } from "@/lib/useTimeOfDay";
-import { siteConfig } from "@/lib/config";
+import { TopBanner } from "@/components/editorial/TopBanner";
+import { Navbar } from "@/components/editorial/Navbar";
+import { AboutSection } from "@/components/editorial/AboutSection";
+import { WorkSection } from "@/components/editorial/WorkSection";
+import { ProcessSection } from "@/components/editorial/ProcessSection";
+import { SkillsSection } from "@/components/editorial/SkillsSection";
+import { ContactSection } from "@/components/editorial/ContactSection";
+import { AsciiDivider } from "@/components/editorial/AsciiDivider";
 import { buildJsonLd } from "@/lib/seo";
 
 export default function Home() {
   const jsonLd = buildJsonLd();
 
   return (
-    <TimeProvider initialHour={12}>
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      {/* Cinematic loader — unmounts after 1.8s */}
-      <LoadingScreen />
 
-      {/* Buttery smooth inertia mouse-wheel scrolling */}
-      <SmoothScroll />
-
-      {/* Fixed background image: base wallpaper */}
-      <FixedBackground />
-
-      {/* Celestial Bodies: Sun and Moon rising behind eastern mountain & setting in west */}
-      <CelestialBodies />
-
-      {/* Living landscape: Background layer (birds during day, fireflies at night, river, stag) */}
-      <LivingLandscape layer="behind" />
-
-      {/* Ambient Three.js particle background */}
-      <BackgroundParticles />
-
-      {/* Nav is OUTSIDE main so position:fixed is never broken by transforms */}
+      <TopBanner />
       <Navbar />
 
-      <main
-        className="flex min-h-screen flex-col text-text-lo font-sans selection:bg-accent/30 selection:text-text-hi"
-        style={{ position: "relative", zIndex: 1, perspective: "1400px" }}
-      >
-        <HeroSection />
+      <main className="mx-auto min-h-dvh w-full max-w-5xl bg-[#F1F0EC] px-4 font-sans text-[#1A1A1A] sm:px-6">
         <AboutSection />
-        <ExperienceSection />
-        <ProjectsSection />
-        <StackSection />
-        <AchievementsSection />
+        <WorkSection />
+        <ProcessSection />
+        <SkillsSection />
         <ContactSection />
+        <AsciiDivider className="pb-8" />
       </main>
-
-      {/* Living landscape: Foreground layer (soaring hawk flying above text & cards during daylight) */}
-      <LivingLandscape layer="front" />
-
-      {/* Dynamic 3D circular flight bird: arrives randomly during day, loops behind elements, swoops forward, then exits */}
-      <CircularBird />
-
-      {/* Interactive Celestial Time Controller & Simulation Scrubber (Only enabled when siteConfig.enableTimeScrubber is true) */}
-      {siteConfig.enableTimeScrubber && <TimeScrubber />}
-    </TimeProvider>
+    </>
   );
 }

@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
-import { Syne, DM_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { personalInfo, education } from "@/lib/data";
 import { SITE_URL, getAllSkills } from "@/lib/seo";
 
-const syne = Syne({
-  variable: "--font-syne",
+const inter = Inter({
+  variable: "--font-sans",
   subsets: ["latin"],
 });
 
-const dmMono = DM_Mono({
+const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
-  weight: ["400", "500"],
   subsets: ["latin"],
 });
 
@@ -95,11 +94,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${dmMono.variable} antialiased`}
+      className={`${inter.variable} ${jetbrainsMono.variable} antialiased bg-[#F1F0EC] text-[#1A1A1A]`}
     >
       <body
         suppressHydrationWarning
-        className="min-h-full flex flex-col selection:bg-accent/30 selection:text-text-hi"
+        className="min-h-full flex flex-col bg-[#F1F0EC] text-[#1A1A1A] font-sans antialiased selection:bg-[#2F9E44]/20 selection:text-[#1A1A1A]"
       >
         {children}
       </body>

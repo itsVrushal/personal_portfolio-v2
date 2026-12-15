@@ -1,219 +1,175 @@
 @import "tailwindcss";
 
+@theme {
+  --color-bg: #F1F0EC;
+  --color-ink: #1A1A1A;
+  --color-accent: #2F9E44;
+}
+
 @theme inline {
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-border: var(--border);
-  --color-text-hi: var(--text-hi);
-  --color-text-lo: var(--text-lo);
-  --color-accent: var(--accent);
-  --color-accent-dim: var(--accent-dim);
-  --color-accent-ink: var(--accent-ink);
-  --font-syne: var(--font-syne);
-  --font-mono: var(--font-mono);
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-:root {
-  --bg: #f7f4ed;
-  --surface: #ffffff;
-  --border: rgba(165, 135, 105, 0.18);
-  --text-hi: #1c1917;
-  --text-lo: #665f57;
-  --accent: #a84308;
-  --accent-dim: rgba(168, 67, 8, 0.08);
-  --accent-glow: rgba(168, 67, 8, 0.35);
-  --accent-ink: #fffdf9;
-  --accent-ghost: rgba(168, 67, 8, 0.07);
-  --glow-spot: rgba(194, 94, 26, 0.08);
-  --glow-card: rgba(194, 94, 26, 0.06);
-  --glow-accent: rgba(194, 94, 26, 0.18);
-  --glow-accent-soft: rgba(168, 67, 8, 0.25);
-  --glow-dot: rgba(194, 94, 26, 0.4);
-  --glow-dot-hover: rgba(194, 94, 26, 0.55);
-  --shadow-warm: rgba(140, 115, 90, 0.12);
-  --shadow-warm-soft: rgba(140, 115, 90, 0.06);
-  --shadow-ink: rgba(28, 25, 23, 0.08);
-  --hairline: rgba(165, 135, 105, 0.25);
-  --dot-idle: rgba(165, 135, 105, 0.4);
-  --particle: #c48b4e;
-}
-
-/* 3D perspective is applied per-section via framer-motion inline style */
-/* DO NOT set perspective on html/body — it breaks position:fixed in Chromium */
-
-html {
-  overflow-x: clip;
-  caret-color: var(--accent);
-  scrollbar-color: var(--accent) transparent;
-  scrollbar-width: thin;
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--bg);
-  color: var(--text-lo);
-  font-family: var(--font-sans), sans-serif;
-  overflow-x: clip;
-  scroll-behavior: smooth;
-}
-
-/* Display heads may not force their container wider than the viewport */
-h1, h2, h3, h4 {
-  overflow-wrap: break-word;
-  min-width: 0;
-}
-
-/* Break heads on phrase boundaries; avoid a one-word straggler in body copy */
-h1, h2, h3 {
-  text-wrap: balance;
-}
-p, li {
-  text-wrap: pretty;
-}
-
-/* Keyboard focus is always visible and never animated in */
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-/* A flex column's children default to min-width:auto; long words must not widen the page */
-main > * {
-  min-width: 0;
-}
-
-::selection {
-  background: var(--accent-dim);
-  color: var(--text-hi);
-}
-
-/* Grain overlay */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  pointer-events: none;
-  opacity: 0.025;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  background-size: 128px 128px;
-}
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 3px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: var(--hairline);
-  border-radius: 2px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--accent);
-}
-
-/* Hide scrollbar utility */
-.hide-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.hide-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-/* ============================================================
-   LIVING LANDSCAPE ANIMATIONS (Birds, Flowing River, Walking Stag)
-   All use transform3d & opacity for 60fps GPU compositor performance
-   ============================================================ */
-
-/* Bird wing flap cycle */
-@keyframes birdWingFar {
-  0%, 100% {
-    transform: rotate(-32deg) scaleY(0.95);
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-radius: 0px !important;
+    box-shadow: none !important;
   }
-  50% {
-    transform: rotate(38deg) scaleY(0.7);
+
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    overflow-x: clip;
+    caret-color: var(--color-accent);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  main > * {
+    min-width: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-accent) 20%, transparent);
+    color: var(--color-ink);
   }
 }
 
-@keyframes birdWingNear {
-  0%, 100% {
-    transform: rotate(-36deg) scaleY(1);
+/* Blinking terminal block cursor */
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
   }
-  50% {
-    transform: rotate(44deg) scaleY(0.75);
+  50%,
+  100% {
+    opacity: 0;
   }
 }
 
-/* Stag leg cadence & body bob (stride translations driven by Framer Motion) */
-@keyframes stagLegBackLeft {
-  0% { transform: rotate(-18deg); }
-  50% { transform: rotate(18deg); }
-  100% { transform: rotate(-18deg); }
-}
-@keyframes stagLegFrontLeft {
-  0% { transform: rotate(16deg); }
-  50% { transform: rotate(-16deg); }
-  100% { transform: rotate(16deg); }
-}
-@keyframes stagLegBackRight {
-  0% { transform: rotate(18deg); }
-  50% { transform: rotate(-18deg); }
-  100% { transform: rotate(18deg); }
-}
-@keyframes stagLegFrontRight {
-  0% { transform: rotate(-16deg); }
-  50% { transform: rotate(16deg); }
-  100% { transform: rotate(-16deg); }
-}
-@keyframes stagBob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-2.5px); }
-}
-@keyframes stagHead {
-  0%, 100% { transform: rotate(-2deg); }
-  50% { transform: rotate(3deg); }
+.animate-blink {
+  animation: blink 1.06s step-end infinite;
 }
 
-/* River current drift & water glints */
-@keyframes riverDrift1 {
-  0% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(40px, -2px, 0); }
-  100% { transform: translate3d(80px, 0, 0); }
-}
-@keyframes riverDrift2 {
-  0% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(-35px, 2px, 0); }
-  100% { transform: translate3d(-70px, 0, 0); }
-}
-@keyframes waterSparkle {
-  0%, 100% { opacity: 0.12; transform: scale(0.85); }
-  50% { opacity: 0.72; transform: scale(1.15); }
-}
-@keyframes riverMist {
-  0% { transform: translate3d(-4%, 0, 0); }
-  50% { transform: translate3d(4%, -3px, 0); }
-  100% { transform: translate3d(-4%, 0, 0); }
+/* Subtle scroll / mount fade-in utilities */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* Twinkling night stars */
-@keyframes starTwinkle {
-  0% { opacity: 0.2; transform: scale(0.8); }
-  50% { opacity: 0.95; transform: scale(1.2); }
-  100% { opacity: 0.3; transform: scale(0.85); }
+.animate-fade-in {
+  animation: fadeIn 0.35s ease-out both;
 }
 
-/* Smooth initial celestial fade-in */
-@keyframes celestialFadeIn {
-  0% { opacity: 0; }
-  100% { opacity: 1; }
+.fade-in-section {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s ease-out, transform 0.35s ease-out;
 }
 
+.fade-in-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Continuous horizontal marquee for TopBanner */
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  overflow: hidden;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee 28s linear infinite;
+}
+
+.marquee-track:hover .animate-marquee,
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Arrow micro-translation on hover */
+.arrow-shift {
+  display: inline-block;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .arrow-shift,
+a:hover .arrow-shift,
+button:hover .arrow-shift,
+.arrow-shift:hover {
+  transform: translateX(3px);
+}
+
+.arrow-shift-down {
+  display: inline-block;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .arrow-shift-down,
+a:hover .arrow-shift-down,
+button:hover .arrow-shift-down,
+.arrow-shift-down:hover {
+  transform: translateY(3px);
+}
+
+/* Subtle accent highlight */
+.highlight-sweep {
+  background-color: color-mix(in srgb, var(--color-accent) 15%, transparent);
+  padding-inline: 0.25em;
+  transition: background-color 0.2s ease;
+}
+
+.highlight-sweep:hover {
+  background-color: color-mix(in srgb, var(--color-accent) 25%, transparent);
+}
 
 @media (prefers-reduced-motion: no-preference) {
-  :root {
+  html {
     scroll-behavior: smooth;
   }
 }
@@ -226,5 +182,34 @@ body::before {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .animate-blink {
+    animation: none;
+    opacity: 1;
+  }
+
+  .animate-fade-in,
+  .fade-in-section {
+    animation: none;
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .animate-marquee {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .group:hover .arrow-shift,
+  a:hover .arrow-shift,
+  button:hover .arrow-shift,
+  .arrow-shift:hover,
+  .group:hover .arrow-shift-down,
+  a:hover .arrow-shift-down,
+  button:hover .arrow-shift-down,
+  .arrow-shift-down:hover {
+    transform: none;
   }
 }
