@@ -61,21 +61,21 @@ export function ContactSection() {
         <div className="mb-6">
           <h2
             id="contact-heading"
-            className="font-sans text-2xl font-semibold tracking-tight text-[#1A1A1A] text-balance sm:text-3xl"
+            className="font-sans text-2xl font-semibold tracking-tight text-[var(--ink)] text-balance sm:text-3xl"
           >
             Contact
           </h2>
         </div>
 
-        <div className="border border-[#1A1A1A]/20 p-5 sm:p-6">
-          <p className="font-mono text-sm text-[#1A1A1A]">
-            <span className="text-[#2F9E44]">&gt;</span> contact --me
+        <div className="border border-[var(--ink)]/20 bg-[var(--surface)] p-5 sm:p-6">
+          <p className="font-mono text-sm text-[var(--ink)]">
+            <span className="text-[var(--accent)]">&gt;</span> contact --me
           </p>
 
           <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <a
               href={`mailto:${EMAIL}`}
-              className="font-mono text-base font-medium text-[#1A1A1A] underline decoration-[#1A1A1A]/30 underline-offset-4 transition-colors duration-150 hover:decoration-[#2F9E44] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F9E44] break-all sm:text-lg"
+              className="font-mono text-base font-medium text-[var(--ink)] underline decoration-[var(--ink)]/30 underline-offset-4 transition-colors duration-150 hover:decoration-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] break-all sm:text-lg"
             >
               {EMAIL}
             </a>
@@ -85,10 +85,10 @@ export function ContactSection() {
                 type="button"
                 onClick={handleCopyEmail}
                 aria-live="polite"
-                className="cursor-pointer border border-[#1A1A1A] bg-[#F1F0EC] px-3 py-1.5 font-mono text-xs text-[#1A1A1A] transition-colors duration-150 hover:border-[#2F9E44] hover:text-[#2F9E44] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F9E44]"
+                className="cursor-pointer border border-[var(--ink)] bg-[var(--bg)] px-3 py-1.5 font-mono text-xs text-[var(--ink)] transition-colors duration-150 hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
               >
                 {copied ? (
-                  <span className="text-[#2F9E44]">[ copied ]</span>
+                  <span className="text-[var(--accent)]">[ copied ]</span>
                 ) : (
                   "[ copy email ]"
                 )}
@@ -96,7 +96,7 @@ export function ContactSection() {
 
               <a
                 href={`mailto:${EMAIL}`}
-                className="group inline-flex items-center gap-1 border border-[#1A1A1A]/30 px-3 py-1.5 font-mono text-xs text-[#1A1A1A] transition-colors duration-150 hover:border-[#1A1A1A] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F9E44]"
+                className="group inline-flex items-center gap-1 border border-[var(--ink)]/30 px-3 py-1.5 font-mono text-xs text-[var(--ink)] transition-colors duration-150 hover:border-[var(--ink)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
               >
                 <span>mailto:</span>
                 <span
@@ -111,7 +111,7 @@ export function ContactSection() {
 
           <nav
             aria-label="External profiles"
-            className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#1A1A1A]/20 pt-4"
+            className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--ink)]/20 pt-4"
           >
             {SOCIAL_LINKS.map((link) => (
               <a
@@ -119,7 +119,7 @@ export function ContactSection() {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-1 font-mono text-sm text-[#1A1A1A] underline decoration-[#1A1A1A]/30 underline-offset-4 transition-colors duration-150 hover:text-[#2F9E44] hover:decoration-[#2F9E44] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F9E44]"
+                className="group inline-flex items-center gap-1 font-mono text-sm text-[var(--ink)] underline decoration-[var(--ink)]/30 underline-offset-4 transition-colors duration-150 hover:text-[var(--accent)] hover:decoration-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
               >
                 <span>{link.label}</span>
                 <span
@@ -135,7 +135,7 @@ export function ContactSection() {
       </FadeIn>
 
       <FadeIn delayMs={120}>
-        <footer className="mt-12 border-t border-[#1A1A1A]/20 pt-6 font-mono text-xs text-[#555555]">
+        <footer className="mt-12 border-t border-[var(--ink)]/20 pt-6 font-mono text-xs text-[var(--muted)]">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <span>┌─ VRUSHAL PATIL // PUNE, IN ─┐</span>
             <span>EOF // ZERO BLOAT EDITORIAL</span>

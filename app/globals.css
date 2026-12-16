@@ -1,12 +1,29 @@
 @import "tailwindcss";
 
-@theme {
-  --color-bg: #F1F0EC;
-  --color-ink: #1A1A1A;
-  --color-accent: #2F9E44;
+:root {
+  --bg: #F1F0EC;
+  --surface: #F1F0EC;
+  --surface-elevated: #1A1A1A;
+  --surface-elevated-ink: #F1F0EC;
+  --ink: #1A1A1A;
+  --muted: #555555;
+  --accent: #1E7A32;
+}
+
+html[data-theme="dark"] {
+  --bg: #0D0F0E;
+  --surface: #131614;
+  --surface-elevated: #141816;
+  --surface-elevated-ink: #EAE8E1;
+  --ink: #EAE8E1;
+  --muted: #9A9891;
+  --accent: #38B852;
 }
 
 @theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
@@ -20,18 +37,21 @@
   }
 
   html {
-    background-color: var(--color-bg);
-    color: var(--color-ink);
+    background-color: var(--bg);
+    color: var(--ink);
     overflow-x: clip;
-    caret-color: var(--color-accent);
+    caret-color: var(--accent);
+    scrollbar-color: var(--muted) var(--bg);
     scroll-behavior: smooth;
+    transition: background-color 150ms ease, color 150ms ease;
   }
 
   body {
-    background-color: var(--color-bg);
-    color: var(--color-ink);
+    background-color: var(--bg);
+    color: var(--ink);
     font-family: var(--font-sans);
     overflow-x: clip;
+    transition: background-color 150ms ease, color 150ms ease;
   }
 
   h1,
@@ -53,13 +73,22 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 
+  a:active,
+  button:active {
+    opacity: 0.85;
+  }
+
+  button:active {
+    transform: translateY(1px);
+  }
+
   ::selection {
-    background-color: color-mix(in srgb, var(--color-accent) 20%, transparent);
-    color: var(--color-ink);
+    background-color: color-mix(in srgb, var(--accent) 20%, transparent);
+    color: var(--ink);
   }
 }
 
@@ -96,9 +125,12 @@
 }
 
 .fade-in-section {
+  transition: opacity 0.35s ease-out, transform 0.35s ease-out;
+}
+
+html.js .fade-in-section:not(.is-visible) {
   opacity: 0;
   transform: translateY(6px);
-  transition: opacity 0.35s ease-out, transform 0.35s ease-out;
 }
 
 .fade-in-section.is-visible {
@@ -159,13 +191,13 @@ button:hover .arrow-shift-down,
 
 /* Subtle accent highlight */
 .highlight-sweep {
-  background-color: color-mix(in srgb, var(--color-accent) 15%, transparent);
+  background-color: color-mix(in srgb, var(--accent) 15%, transparent);
   padding-inline: 0.25em;
   transition: background-color 0.2s ease;
 }
 
 .highlight-sweep:hover {
-  background-color: color-mix(in srgb, var(--color-accent) 25%, transparent);
+  background-color: color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -190,10 +222,15 @@ button:hover .arrow-shift-down,
   }
 
   .animate-fade-in,
-  .fade-in-section {
+  .fade-in-section,
+  html.js .fade-in-section:not(.is-visible) {
     animation: none;
     transition: none;
     opacity: 1;
+    transform: none;
+  }
+
+  button:active {
     transform: none;
   }
 

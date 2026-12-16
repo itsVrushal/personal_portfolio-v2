@@ -1,5 +1,6 @@
 import { AsciiDivider } from "./AsciiDivider";
 import { FadeIn } from "./FadeIn";
+import { SemanticRouterViz } from "./SemanticRouterViz";
 
 interface ProcessStep {
   id: string;
@@ -55,18 +56,21 @@ export function ProcessSection() {
             <div className="flex items-baseline justify-between gap-4 lg:block">
               <h2
                 id="process-heading"
-                className="font-sans text-2xl font-semibold tracking-tight text-[#1A1A1A] text-balance sm:text-3xl"
+                className="font-sans text-2xl font-semibold tracking-tight text-[var(--ink)] text-balance sm:text-3xl"
               >
                 Engineering Process
               </h2>
-              <span className="font-mono text-xs text-[#555555] tabular-nums lg:mt-2 lg:inline-block">
+              <span className="font-mono text-xs text-[var(--muted)] tabular-nums lg:mt-2 lg:inline-block">
                 [ 05 STEPS ]
               </span>
             </div>
-            <p className="mt-3 font-sans text-sm leading-relaxed text-[#1A1A1A]/75 text-pretty">
+            <p className="mt-3 font-sans text-sm leading-relaxed text-[var(--ink)]/75 text-pretty">
               Five deterministic steps from baseline profiling to lean
               production deployment.
             </p>
+            <div className="mt-6">
+              <SemanticRouterViz />
+            </div>
           </FadeIn>
         </div>
 
@@ -74,18 +78,18 @@ export function ProcessSection() {
           {PROCESS_STEPS.map((step, index) => (
             <li key={step.id}>
               <FadeIn delayMs={index * 60}>
-                <div className="group border border-[#1A1A1A]/20 bg-[#F1F0EC] p-5 transition-colors duration-150 hover:border-[#1A1A1A]">
+                <div className="group border border-[var(--ink)]/20 bg-[var(--surface)] p-5 transition-colors duration-150 hover:border-[var(--ink)]">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <div className="font-mono text-sm font-medium text-[#1A1A1A] tabular-nums">
-                      <span className="text-[#2F9E44]">{step.id}</span>{" "}
-                      <span className="text-[#555555]">{"//"}</span>{" "}
+                    <div className="font-mono text-sm font-medium text-[var(--ink)] tabular-nums">
+                      <span className="text-[var(--accent)]">{step.id}</span>{" "}
+                      <span className="text-[var(--muted)]">{"//"}</span>{" "}
                       <span>{step.title}</span>
                     </div>
-                    <span className="font-mono text-[11px] text-[#555555] transition-colors duration-150 group-hover:text-[#2F9E44]">
+                    <span className="font-mono text-[11px] text-[var(--muted)] transition-colors duration-150 group-hover:text-[var(--accent)]">
                       [ STEP 0{index + 1} ]
                     </span>
                   </div>
-                  <p className="mt-2.5 font-sans text-sm leading-relaxed text-[#1A1A1A]/85 text-pretty sm:text-base">
+                  <p className="mt-2.5 font-sans text-sm leading-relaxed text-[var(--ink)]/85 text-pretty sm:text-base">
                     {step.description}
                   </p>
                 </div>

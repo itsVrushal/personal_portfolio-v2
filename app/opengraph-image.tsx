@@ -19,8 +19,8 @@ export default function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          background: "linear-gradient(135deg, #f7f4ed 0%, #efe6d5 100%)",
-          color: "#1c1917",
+          background: "#F1F0EC",
+          color: "#1A1A1A",
           fontFamily: "sans-serif",
         }}
       >
@@ -35,7 +35,7 @@ export default function Image() {
             style={{
               fontSize: 24,
               fontWeight: 800,
-              color: "#a84308",
+              color: "#1E7A32",
               letterSpacing: "-0.04em",
             }}
           >
@@ -44,7 +44,7 @@ export default function Image() {
           <span
             style={{
               fontSize: 20,
-              color: "#665f57",
+              color: "#555555",
             }}
           >
             {personalInfo.location}
@@ -66,20 +66,26 @@ export default function Image() {
             style={{
               fontSize: 34,
               fontWeight: 700,
-              color: "#a84308",
+              color: "#1E7A32",
             }}
           >
             {personalInfo.title}
           </div>
           <div
             style={{
-              fontSize: 24,
-              color: "#4a443e",
+              display: "flex",
+              flexWrap: "wrap",
+              gap: "24px",
+              fontSize: 22,
+              color: "#555555",
               maxWidth: "960px",
               lineHeight: 1.4,
             }}
           >
-            Multi-Agent Orchestration · Hybrid RAG · Semantic Caching · Edge AI &amp; Computer Vision
+            <span>Multi-Agent Orchestration</span>
+            <span>Hybrid RAG</span>
+            <span>Semantic Caching</span>
+            <span>Edge AI &amp; Computer Vision</span>
           </div>
         </div>
 
@@ -87,10 +93,10 @@ export default function Image() {
           style={{
             display: "flex",
             gap: "48px",
-            borderTop: "2px solid rgba(165, 135, 105, 0.25)",
+            borderTop: "1px solid #1A1A1A",
             paddingTop: "28px",
             fontSize: 22,
-            color: "#1c1917",
+            color: "#1A1A1A",
           }}
         >
           <span>CGPA {education.cgpa}</span>

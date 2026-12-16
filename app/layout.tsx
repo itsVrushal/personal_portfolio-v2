@@ -86,6 +86,8 @@ export const metadata: Metadata = {
   },
 };
 
+const THEME_INIT_SCRIPT = `(function(){try{document.documentElement.classList.add('js');var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -94,11 +96,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} antialiased bg-[#F1F0EC] text-[#1A1A1A]`}
+      suppressHydrationWarning
+      className={`${inter.variable} ${jetbrainsMono.variable} antialiased bg-[var(--bg)] text-[var(--ink)]`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body
         suppressHydrationWarning
-        className="min-h-full flex flex-col bg-[#F1F0EC] text-[#1A1A1A] font-sans antialiased selection:bg-[#2F9E44]/20 selection:text-[#1A1A1A]"
+        className="min-h-full flex flex-col bg-[var(--bg)] text-[var(--ink)] font-sans antialiased selection:bg-[var(--accent)]/20 selection:text-[var(--ink)]"
       >
         {children}
       </body>

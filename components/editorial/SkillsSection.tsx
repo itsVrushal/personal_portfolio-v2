@@ -107,18 +107,18 @@ export function SkillsSection() {
         <div className="mb-6 flex items-baseline justify-between gap-4">
           <h2
             id="skills-heading"
-            className="font-sans text-2xl font-semibold tracking-tight text-[#1A1A1A] text-balance sm:text-3xl"
+            className="font-sans text-2xl font-semibold tracking-tight text-[var(--ink)] text-balance sm:text-3xl"
           >
             Technical Stack
           </h2>
-          <span className="font-mono text-xs text-[#555555] tabular-nums">
+          <span className="font-mono text-xs text-[var(--muted)] tabular-nums">
             [ 04 DOMAINS ]
           </span>
         </div>
 
         <ul
           ref={listRef}
-          className="divide-y divide-[#1A1A1A]/20 border border-[#1A1A1A]/20"
+          className="divide-y divide-[var(--ink)]/20 border border-[var(--ink)]/20"
         >
           {SKILL_ROWS.map((skill, index) => {
             const activeCount = filledCounts[index] ?? skill.level;
@@ -128,21 +128,21 @@ export function SkillsSection() {
             return (
               <li
                 key={skill.category}
-                className="grid grid-cols-1 gap-2 p-4 transition-colors duration-150 hover:bg-[#1A1A1A]/[0.02] md:grid-cols-[200px_120px_minmax(0,1fr)] md:items-baseline md:gap-6 md:px-5 md:py-4"
+                className="grid grid-cols-1 gap-2 p-4 transition-colors duration-150 hover:bg-[var(--ink)]/[0.03] md:grid-cols-[200px_120px_minmax(0,1fr)] md:items-baseline md:gap-6 md:px-5 md:py-4"
               >
                 <div className="flex items-baseline justify-between gap-3 md:contents">
-                  <span className="font-mono text-sm font-medium text-[#1A1A1A]">
+                  <span className="font-mono text-sm font-medium text-[var(--ink)]">
                     {skill.category}
                   </span>
                   <span
                     className="font-mono text-sm whitespace-nowrap select-none tabular-nums"
                     aria-label={`${skill.level} out of ${skill.maxLevel}`}
                   >
-                    <span className="text-[#2F9E44]">{filled}</span>
-                    <span className="text-[#1A1A1A]/25">{empty}</span>
+                    <span className="text-[var(--accent)]">{filled}</span>
+                    <span className="text-[var(--ink)]/25">{empty}</span>
                   </span>
                 </div>
-                <p className="font-mono text-xs leading-relaxed text-[#1A1A1A]/80 text-pretty sm:text-sm">
+                <p className="font-mono text-xs leading-relaxed text-[var(--ink)]/80 text-pretty sm:text-sm">
                   {skill.items}
                 </p>
               </li>
