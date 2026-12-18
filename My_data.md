@@ -46,6 +46,19 @@ export const experience = [
 
 export const projects = [
   {
+    name: "Doc Policy Verifier",
+    organization: "Python · BM25 · NLI · Vercel | 2026",
+    category: "Agentic & Systems",
+    tech: ["Python", "BM25", "DeBERTa NLI", "Serverless API", "HTML/JS", "Unit Testing"],
+    link: "https://ai-answer-verifier-from-document-po.vercel.app",
+    github: "https://github.com/itsVrushal/AI-answer-verifier-from-document-policy",
+    description: [
+      "Built a deterministic, zero-dependency Python 3 policy claim verifier that checks AI-generated support answers against a reference policy document, assigning per-claim verdicts (SUPPORTED, PARTIAL, CONTRADICTS, UNSUPPORTED, OFF_TOPIC) and flagging omitted mandatory rules.",
+      "Added an optional two-stage NLI pipeline (--mode nli) combining unit normalization, BM25Okapi top-k retrieval, and cross-encoder/nli-deberta-v3-small for paraphrase-aware semantic entailment.",
+      "Shipped a Vercel-ready web UI (public/index.html) and Python serverless endpoint (api/verify.py) running the <1 MB stdlib deterministic core, alongside a local ThreadingHTTPServer (--web) and 22 unittest cases.",
+    ],
+  },
+  {
     name: "Scalable Video Monitoring & Edge Streaming Platform",
     organization: "WebRTC, RTSP, VPN, Edge Gateway, Python | 2026",
     category: "Agentic & Systems",

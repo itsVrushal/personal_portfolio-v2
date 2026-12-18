@@ -66,6 +66,7 @@ Designed and built from scratch as a high-performance, dark-aesthetic engineerin
 #### 4. 🚀 Featured Live Deployments & Project Demos
 - **[Proof-Sheet](https://hnproofsheet.vercel.app/)** — Client-side editorial Hacker News sheet built in **Rust** (Leptos 0.8 CSR) compiled to WebAssembly with a Canvas 2D drying ink effect ([GitHub](https://github.com/itsVrushal/Proof-Sheet)).
 - **[GitHub Activity Tracker](https://githubactivitytracker.vercel.app/)** — Real-time GitHub activity feed and annual contribution calendar built in **Go**, Templ, and HTMX with in-memory caching and Docker deployment ([GitHub](https://github.com/itsVrushal/Github-activity-tracker)).
+- **[Doc Policy Verifier](https://ai-answer-verifier-from-document-po.vercel.app)** — Deterministic zero-dependency **Python 3** policy claim verifier with 5-verdict analysis, optional BM25 + DeBERTa NLI mode, and Vercel serverless Web UI ([GitHub](https://github.com/itsVrushal/AI-answer-verifier-from-document-policy)).
 - **Multi-Agent AI Network** — Enterprise RAG orchestration with Redis semantic caching and MCP servers.
 - **Edge Vision Safety Pipeline** — Real-time YOLOv8 platform anomaly detection containerized with Docker for edge hardware.
 

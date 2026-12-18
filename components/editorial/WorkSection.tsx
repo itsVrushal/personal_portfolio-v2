@@ -119,6 +119,23 @@ const ADDITIONAL_PROJECTS: readonly AdditionalProject[] = [
   },
   {
     index: "04",
+    title: "Doc Policy Verifier",
+    hook: "Python · BM25 · NLI",
+    summary:
+      "Deterministic zero-dependency Python 3 claim verifier checking AI answers against policy docs across 5 verdicts, with optional BM25 + DeBERTa NLI mode and Vercel web demo.",
+    links: [
+      {
+        label: "Live",
+        href: "https://ai-answer-verifier-from-document-po.vercel.app",
+      },
+      {
+        label: "Source",
+        href: "https://github.com/itsVrushal/AI-answer-verifier-from-document-policy",
+      },
+    ],
+  },
+  {
+    index: "05",
     title: "Natural Language to Selenium Test Agent",
     hook: "80% less QA effort · PTC",
     summary:
@@ -126,7 +143,7 @@ const ADDITIONAL_PROJECTS: readonly AdditionalProject[] = [
     links: [],
   },
   {
-    index: "05",
+    index: "06",
     title: "Real-Time Pothole Detection & Road Assessment",
     hook: "YOLOv8m · 75–90 FPS",
     summary:
@@ -139,7 +156,7 @@ const ADDITIONAL_PROJECTS: readonly AdditionalProject[] = [
     ],
   },
   {
-    index: "06",
+    index: "07",
     title: "Cyberbullying Detection",
     hook: "Springer LNNS · 92.92% acc",
     summary:
@@ -147,7 +164,7 @@ const ADDITIONAL_PROJECTS: readonly AdditionalProject[] = [
     links: [],
   },
   {
-    index: "07",
+    index: "08",
     title: "Turbofan Jet Engine Predictive Maintenance (RUL)",
     hook: "Stacked LSTM · NASA C-MAPSS",
     summary:
@@ -160,7 +177,7 @@ const ADDITIONAL_PROJECTS: readonly AdditionalProject[] = [
     ],
   },
   {
-    index: "08",
+    index: "09",
     title: "Capacitated Vehicle Routing Optimization (CVRP)",
     hook: "TLBO · Bing Maps · Folium",
     summary:
@@ -173,7 +190,7 @@ const ADDITIONAL_PROJECTS: readonly AdditionalProject[] = [
     ],
   },
   {
-    index: "09",
+    index: "10",
     title: "Deep Transfer Learning for Harassment Localization",
     hook: "DenseNet121 · Smooth L1",
     summary:
@@ -186,7 +203,7 @@ const ADDITIONAL_PROJECTS: readonly AdditionalProject[] = [
     ],
   },
   {
-    index: "10",
+    index: "11",
     title: "Parkinson's Disease Detection via Spiral Drawings",
     hook: "CNN · 93% accuracy",
     summary:
@@ -199,7 +216,7 @@ const ADDITIONAL_PROJECTS: readonly AdditionalProject[] = [
     ],
   },
   {
-    index: "11",
+    index: "12",
     title: "Protein Structural Classification",
     hook: "16k+ PDB structures · 87.87%",
     summary:
@@ -212,7 +229,7 @@ const ADDITIONAL_PROJECTS: readonly AdditionalProject[] = [
     ],
   },
   {
-    index: "12",
+    index: "13",
     title: "Autonomous Women Safety Surveillance",
     hook: "YOLOv5 · OpenCV",
     summary:
@@ -225,7 +242,7 @@ const ADDITIONAL_PROJECTS: readonly AdditionalProject[] = [
     ],
   },
   {
-    index: "13",
+    index: "14",
     title: "Skin Cancer Detection using Machine Learning",
     hook: "CNN · VIT Pune",
     summary:
