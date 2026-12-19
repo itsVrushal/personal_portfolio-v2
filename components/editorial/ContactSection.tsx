@@ -9,7 +9,6 @@ const EMAIL = "pvrushal.2005@gmail.com";
 const SOCIAL_LINKS = [
   { label: "GitHub", href: "https://github.com/itsVrushal" },
   { label: "LinkedIn", href: "https://linkedin.com/in/vrushal-patil" },
-  { label: "Live Site", href: "https://vrushalpatil.vercel.app" },
 ] as const;
 
 export function ContactSection() {
