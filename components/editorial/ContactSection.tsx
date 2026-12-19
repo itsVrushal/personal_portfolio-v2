@@ -55,7 +55,7 @@ export function ContactSection() {
       aria-labelledby="contact-heading"
       className="scroll-mt-16 pt-10 pb-14 sm:pt-14 sm:pb-18"
     >
-      <AsciiDivider label="//05 CONTACT" className="mb-8" />
+      <AsciiDivider label="//06 CONTACT" className="mb-8" />
 
       <FadeIn>
         <div className="mb-6">

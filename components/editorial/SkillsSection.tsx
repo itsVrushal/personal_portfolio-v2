@@ -101,7 +101,7 @@ export function SkillsSection() {
       aria-labelledby="skills-heading"
       className="scroll-mt-16 py-10 sm:py-14"
     >
-      <AsciiDivider label="//04 SKILLS" className="mb-8" />
+      <AsciiDivider label="//05 SKILLS" className="mb-8" />
 
       <FadeIn>
         <div className="mb-6 flex items-baseline justify-between gap-4">

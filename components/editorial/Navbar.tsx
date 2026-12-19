@@ -4,10 +4,11 @@ import React, { useCallback, useSyncExternalStore } from "react";
 
 const NAV_LINKS = [
   { href: "#about", code: "//01", label: "01 About" },
-  { href: "#work", code: "//02", label: "02 Work" },
-  { href: "#process", code: "//03", label: "03 Process" },
-  { href: "#skills", code: "//04", label: "04 Skills" },
-  { href: "#contact", code: "//05", label: "05 Contact" },
+  { href: "#experience", code: "//02", label: "02 Experience" },
+  { href: "#work", code: "//03", label: "03 Work" },
+  { href: "#process", code: "//04", label: "04 Process" },
+  { href: "#skills", code: "//05", label: "05 Skills" },
+  { href: "#contact", code: "//06", label: "06 Contact" },
 ] as const;
 
 function subscribeTheme(callback: () => void) {

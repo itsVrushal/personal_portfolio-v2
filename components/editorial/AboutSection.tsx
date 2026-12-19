@@ -4,7 +4,7 @@ import { PixelPortrait } from "./PixelPortrait";
 
 const METADATA_ITEMS = [
   { label: "DEGREE", value: "B.Tech AI & DS · 9.14 CGPA" },
-  { label: "EXPERIENCE", value: "PTC Pune · AutonexAI360" },
+  { label: "EXPERIENCE", value: "LentraAI · AutonexAI360 · PTC Pune" },
   { label: "PATENT", value: "ZA No. 2025/09833" },
   { label: "PUBLICATION", value: "Springer LNNS · OSWorld" },
 ] as const;
@@ -44,13 +44,16 @@ export function AboutSection() {
               9.14 CGPA
             </span>
             ), and I spend most of my time making AI and backend systems faster
-            and leaner. At PTC Pune, I built multi-agent LangChain routers and
-            MCP servers with Redis semantic caching that cut query latency by{" "}
+            and leaner. Currently at LentraAI, I&apos;m learning Rust and
+            building a Business Rules Engine (BRE) while contributing to open
+            source and shipping personal projects. Previously, at PTC Pune I
+            built multi-agent LangChain routers and MCP servers with Redis
+            semantic caching that cut query latency by{" "}
             <span className="highlight-sweep bg-[var(--accent)]/15 px-1 font-medium text-[var(--ink)]">
               801×
             </span>
-            , and before that I worked on model evaluation and regression
-            pipelines at AutonexAI360. Along the way, I&apos;ve co-invented a
+            , and worked on model evaluation and regression pipelines at
+            AutonexAI360. Along the way, I&apos;ve co-invented a
             granted IoT safety patent (South Africa No. 2025/09833), published in
             Springer LNNS, and contributed fixes to OSWorld.
           </p>

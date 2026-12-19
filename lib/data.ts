@@ -22,9 +22,18 @@ export const address = {
 };
 
 export const experience = {
-  // Jul 2025 → Sep 2026 across both roles: just over a year.
+  // Jul 2025 → Present across roles: 1.5+ years.
   years: 2,
   roles: [
+    {
+      company: "LentraAI",
+      role: "Software Engineer",
+      period: "October 2026 – Present",
+      description: [
+        "Building a Business Rules Engine (BRE) in Rust while deepening expertise in idiomatic Rust, memory safety, and low-latency systems design.",
+        "Contributing to open-source repositories and shipping independent AI, Rust/WASM, Go, and Python engineering projects alongside core work.",
+      ],
+    },
     {
       company: "AutonexAI360",
       role: "ML Developer",

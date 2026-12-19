@@ -48,7 +48,7 @@ export function ProcessSection() {
       aria-labelledby="process-heading"
       className="scroll-mt-16 py-10 sm:py-14"
     >
-      <AsciiDivider label="//03 PROCESS" className="mb-8" />
+      <AsciiDivider label="//04 PROCESS" className="mb-8" />
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">

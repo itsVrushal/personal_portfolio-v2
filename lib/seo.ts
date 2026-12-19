@@ -177,7 +177,7 @@ export function buildLlmsTxt(): string {
 
 ## Core Credentials & Metrics
 - **Education:** ${education.degree} at ${education.institution} (${education.period}) — **CGPA: ${education.cgpa}**
-- **Experience:** ${experience.years}+ years across ML Evaluation (AutonexAI360) and AI Engineering (PTC Pune)
+- **Experience:** ${experience.years}+ years across Systems & BRE Engineering in Rust (LentraAI), ML Evaluation (AutonexAI360), and AI Engineering (PTC Pune)
 - **Production Impact:** 801× query speedup via Redis semantic caching (31.9s → 0.03s), 92% hybrid RAG cache hit rate, 1.15M+ tokens processed, 300+ active edge streaming sites
 - **Research & IP:** 2 peer-reviewed Springer publications (ICTIS 2024 Scopus-indexed LNNS, ICRAAI 2023) & 1 granted patent (South Africa No. 2025/09833)
 - **Open Source:** Merged PR #681 in [xlang-ai/OSWorld](https://github.com/xlang-ai/OSWorld/pull/681) (GIMP computer-use agent benchmark evaluators)

@@ -21,6 +21,9 @@ My engineering focus centers on high-performance applied AI, low-latency infrast
 
 ### 💼 Experience
 
+- **LentraAI** — *Software Engineer* `(October 2026 – Present)`
+  - Building a Business Rules Engine (BRE) in Rust while deepening expertise in idiomatic Rust, memory safety, and low-latency systems design.
+  - Contributing to open-source repositories and shipping independent AI, Rust/WASM, Go, and Python engineering projects alongside core work.
 - **AutonexAI360** — *ML Developer* `(July 2026 – Sept 2026)`
   - Architected evaluation pipelines and automated benchmarking functions to measure frontier ML model outputs across continuous training iterations.
   - Implemented inference accuracy regression test suites to ensure model stability prior to production deployment.
@@ -98,7 +101,7 @@ personal_portfolio-v2/
 │   ├── about/                  # Education, philosophy, background
 │   ├── achievements/           # Patents, Springer paper, HackMITWPU awards
 │   ├── contact/                # Direct contact channels, socials & location
-│   ├── experience/             # PTC, AutonexAI360 engineering roles
+│   ├── experience/             # LentraAI, AutonexAI360, PTC engineering roles
 │   ├── hero/                   # Kinetic typography, role toggler, status indicators
 │   ├── nav/                    # Responsive floating glass navbar
 │   ├── projects/               # Filterable project showcase with Colab/GitHub/Demo links

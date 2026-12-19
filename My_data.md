@@ -20,6 +20,15 @@ export const address = {
 };
 export const experience = [
   {
+    company: "LentraAI",
+    role: "Software Engineer",
+    period: "October 2026 – Present",
+    description: [
+      "Building a Business Rules Engine (BRE) in Rust while deepening expertise in idiomatic Rust, memory safety, and low-latency systems design.",
+      "Contributing to open-source repositories and shipping independent AI, Rust/WASM, Go, and Python engineering projects alongside core work.",
+    ],
+  },
+  {
     company: "PTC Inc.",
     role: "Software Engineering Intern",
     // period: "July 2025 - Present",
