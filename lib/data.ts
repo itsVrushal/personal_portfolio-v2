@@ -36,7 +36,7 @@ export const experience = {
     },
     {
       company: "AutonexAI360",
-      role: "ML Developer",
+      role: "AI Engineering Intern",
       period: "July 2026 – Sept 2026",
       description: [
         "Designed evaluation pipelines and evaluator functions to benchmark ML model outputs (including Yutori N2) against defined quality metrics across model iterations, catching performance regressions before deployment.",
@@ -45,7 +45,7 @@ export const experience = {
     },
     {
       company: "PTC Pune",
-      role: "AI Engineer",
+      role: "Intern",
       period: "July 2025 – June 2026",
       description: [
         "Designed a production-grade multi-agent orchestration layer (LangChain) that autonomously routes and dispatches cross-database queries without human intervention.",
@@ -71,6 +71,8 @@ export interface Project {
   github?: string;
   link?: string;
   linkLabel?: string;
+  featured?: boolean;
+  note?: string;
 }
 
 export const projects: Project[] = [
@@ -79,6 +81,8 @@ export const projects: Project[] = [
     organization: "PTC",
     category: "Agentic & Systems",
     tech: ["Python", "LangChain", "Redis", "Snowflake", "PostgreSQL", "MCP"],
+    featured: true,
+    note: "[ INTERNAL // PTC PUNE ]",
     description: [
       "Architected an autonomous multi-agent orchestration layer using LangChain, enabling cross-database reasoning across Snowflake and PostgreSQL with dynamic task routing.",
       "Engineered Redis-backed semantic caching delivering an 801× query speedup (31.9s → 0.03s), slashing redundant LLM API calls by 60–90% and serving cache hits at 10–50ms latency.",
@@ -100,6 +104,8 @@ export const projects: Project[] = [
     organization: "WebRTC, RTSP, VPN, Edge Gateway, Python | 2026",
     category: "Agentic & Systems",
     tech: ["WebRTC", "RTSP", "VPN", "Edge Gateway", "Python"],
+    featured: true,
+    note: "[ PRODUCTION // 300+ SITES ]",
     description: [
       "Architected an edge-to-cloud video streaming infrastructure converting raw RTSP feeds into ultra-low-latency WebRTC streams, establishing a high-throughput data pipeline essential for real-time edge AI inference.",
       "Engineered a secure Edge Gateway + VPN networking layer, enabling distributed ML model deployment, remote management, and continuous data ingestion across 300+ active sites.",
@@ -110,6 +116,8 @@ export const projects: Project[] = [
     organization: "Pune MahaMetro",
     category: "Computer Vision",
     tech: ["Python", "YOLOv8", "PyTorch", "Docker", "OpenCV"],
+    featured: true,
+    note: "[ PATENTED // ZA 2025/09833 ]",
     description: [
       "Trained and evaluated a YOLOv8 computer vision model for real-time platform safety monitoring, reaching 95% detection accuracy on live CCTV feeds for anomaly and accident detection (basis of the patents).",
       "Built an edge-inference agent that triggers automated safety alerts, and containerized the full ML pipeline with Docker, optimizing inference speed and hardware utilization for resource-constrained deployment.",
@@ -174,6 +182,7 @@ export const projects: Project[] = [
     tech: ["Python", "OpenCV", "Pillow", "NumPy"],
     link: "https://github.com/xlang-ai/OSWorld/pull/681",
     linkLabel: "PR",
+    featured: true,
     description: [
       "Fixed GIMP task evaluators in OSWorld (computer-use agent benchmark) that crashed on black or non-square images and could reward the wrong object or an all-green canvas; my patch (#511) was completed by the maintainers and merged into main via #681, with my commit retained.",
       "Evaluators now validate the actual visible yellow triangle and preserved object pixels; added 22 offline tests (47 passing across adjacent suites), verified against the real task input images.",
@@ -193,14 +202,13 @@ export const projects: Project[] = [
   },
   {
     name: "Cyberbullying Detection",
-    organization: "Springer LNNS / Vishwakarma Institute of Technology",
+    organization: "Vishwakarma Institute of Technology",
     category: "Deep Learning & AI",
-    tech: ["Python", "Scikit-learn", "NLP", "TF-IDF", "Ensemble Learning", "Springer LNNS"],
+    tech: ["Python", "Scikit-learn", "NLP", "TF-IDF", "Ensemble Learning"],
     description: [
       "Engineered an end-to-end NLP classification pipeline benchmarking 9 machine learning algorithms across 47,000+ multi-class social media and Twitter/X records.",
       "Formulated advanced text preprocessing using tokenization, lemmatization, stop-word filtering, and TF-IDF feature extraction to capture nuanced linguistic patterns.",
       "Achieved 92.92% accuracy and 94.5% F1-score with an optimized Ensemble Bagging Classifier, outperforming standard baseline classification models.",
-      "Authored and published peer-reviewed research in Springer Lecture Notes in Networks and Systems (LNNS), Scopus-indexed (ICTIS 2024).",
     ],
   },
   {
@@ -297,13 +305,6 @@ export const publications = [
     role: "Co-author",
     description:
       "Real-time pothole detection with a public reporting portal.",
-  },
-  {
-    title: "Cyberbullying Detection (ML Study)",
-    venue: "Springer LNNS, ICTIS 2024 (Scopus-indexed)",
-    role: "Author",
-    description:
-      "Benchmarked 9 ML classifiers on 47,000+ social media records; Bagging Classifier reached 92.92% accuracy.",
   },
 ];
 
@@ -425,7 +426,7 @@ export const skills = {
 
 export const achievements = [
   "Runner-Up at HackMITWPU'24 for an advanced video analytics solution with Maha-Metro",
-  "Published peer-reviewed research in Springer Proceedings (ICTIS 2024) and co-authored UNFAZEDROADS (Springer, 2024)",
+  "Co-authored UNFAZEDROADS: Pothole Management System (Springer, 2024, ICRAAI 2023)",
   "Patent granted (South Africa, No. 2025/09833, Jul 2026) for an IoT Predictive Escalator Fall Alert System",
   "Merged open-source contribution to OSWorld (GIMP evaluator fixes, PR #681)",
   "Led and mentored teams in hackathons and academic projects",

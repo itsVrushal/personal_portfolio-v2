@@ -4,8 +4,9 @@ export const personalInfo = {
   tagline: "Building the future with code, one algorithm at a time.",
   email: "pvrushal.2005@gmail.com",
   phone: "8624948206",
-  location: "Pune",
-  linkedin: "linkedin.com/in/vrushal-patil/",
+  location: "Pune, India (Remote)",
+  website: "vrushalpatil.vercel.app",
+  linkedin: "linkedin.com/in/vrushal-patil",
   github: "github.com/itsVrushal",
 };
 
@@ -13,47 +14,124 @@ export const education = {
   institution: "Vishwakarma Institute of Technology, Pune",
   degree: "B.Tech in Artificial Intelligence and Data Science",
   period: "Nov 2022 – May 2026",
-  cgpa: "9.06",
+  cgpa: "9.14",
 };
+
 export const address = {
-  place: "Front of Stanza Living syzran house, Bakul Nagar, Bibwewadi",
+  place: "Pune, India (Remote)",
 };
-export const experience = [
-  {
-    company: "LentraAI",
-    role: "Software Engineer",
-    period: "October 2026 – Present",
-    description: [
-      "Building a Business Rules Engine (BRE) in Rust while deepening expertise in idiomatic Rust, memory safety, and low-latency systems design.",
-      "Contributing to open-source repositories and shipping independent AI, Rust/WASM, Go, and Python engineering projects alongside core work.",
-    ],
-  },
-  {
-    company: "PTC Inc.",
-    role: "Software Engineering Intern",
-    // period: "July 2025 - Present",
-    description: [
-      "Built a multi-agent AI system (LangChain) for autonomous task routing across Snowflake + PostgreSQL.",
-      "Added Redis intelligent caching cutting LLM calls by 60–90% and reducing latency to 10–50ms (cache hits).",
-      "Optimized pipelines over 1.15M tokens / 219 API calls, delivering 4.8× faster responses.",
-      "Developed MCP servers for database connectivity, and facility to accommodate 3rd party servers.",
-      "Implemented session memory + summarization for scalable multi-tenant deployments.",
-    ],
-  },
-  {
-    company: "OneShot Technologies",
-    role: "Founding Engineer",
-    // period: "2024 - Present",
-    description: [
-      "Led end-to-end development of a scalable video monitoring platform integrating multi-brand IP cameras using RTSP→WebRTC (go2rtc).",
-      "Architected core system infrastructure (Edge Gateway + VPN), enabling secure, real-time streaming across 10+ remote sites with zero public exposure.",
-      "Established foundational backend systems (Flask, MongoDB), access control, and deployment workflows, contributing to 0 recurring software cost via open-source stack.",
-      "Drove early-stage product decisions, technical architecture, and deployment strategy as part of the founding team.",
-    ],
-  },
-];
+
+export const experience = {
+  years: 2,
+  roles: [
+    {
+      company: "LentraAI",
+      role: "Software Engineer",
+      period: "October 2026 – Present",
+      description: [
+        "Building a Business Rules Engine (BRE) in Rust while deepening expertise in idiomatic Rust, memory safety, and low-latency systems design.",
+        "Contributing to open-source repositories and shipping independent AI, Rust/WASM, Go, and Python engineering projects alongside core work.",
+      ],
+    },
+    {
+      company: "AutonexAI360",
+      role: "AI Engineering Intern",
+      period: "July 2026 – Sept 2026",
+      description: [
+        "Designed evaluation pipelines and evaluator functions to benchmark ML model outputs (including Yutori N2) against defined quality metrics across model iterations, catching performance regressions before deployment.",
+        "Wrote test scripts validating inference accuracy, keeping model releases stable, testable, and production-ready.",
+      ],
+    },
+    {
+      company: "PTC Pune",
+      role: "Intern",
+      period: "July 2025 – June 2026",
+      description: [
+        "Designed a production-grade multi-agent orchestration layer (LangChain) that autonomously routes and dispatches cross-database queries without human intervention.",
+        "Benchmarked and shipped Redis-backed semantic caching: 801× query speedup (31.9s → 0.03s), 60–90% fewer redundant LLM API calls, and 10–50ms cache-hit latency.",
+        "Built a hybrid RAG pipeline (semantic + keyword retrieval) with a 92% cache hit rate, cutting embedding latency from 67 seconds to sub-second retrieval.",
+        "Optimized end-to-end pipelines processing 1.15M+ tokens, delivering 4.8× faster responses via prompt compression and batching; developed plug-and-play MCP servers.",
+      ],
+    },
+  ],
+};
 
 export const projects = [
+  {
+    name: "Multi-Agentic AI Orchestration Network",
+    organization: "PTC",
+    category: "Agentic & Systems",
+    tech: ["Python", "LangChain", "Redis", "Snowflake", "PostgreSQL", "MCP"],
+    featured: true,
+    note: "[ INTERNAL // PTC PUNE ]",
+    description: [
+      "Architected an autonomous multi-agent orchestration layer using LangChain, enabling cross-database reasoning across Snowflake and PostgreSQL with dynamic task routing.",
+      "Engineered Redis-backed semantic caching delivering an 801× query speedup (31.9s → 0.03s), slashing redundant LLM API calls by 60–90% and serving cache hits at 10–50ms latency.",
+      "Built a hybrid RAG pipeline (semantic + keyword retrieval) and modular Model Context Protocol (MCP) servers, optimizing pipelines over 1.15M+ tokens with 4.8× faster responses.",
+    ],
+  },
+  {
+    name: "Edge AI Inference & MLOps Pipeline",
+    organization: "PyTorch, LangChain, Docker, NVIDIA DGX Spark | 2026",
+    category: "Agentic & Systems",
+    tech: ["PyTorch", "LangChain", "Docker", "NVIDIA DGX Spark"],
+    description: [
+      "Fine-tuned and deployed quantized models across NVIDIA DGX Spark and ARM edge nodes, boosting local inference throughput by 3.4×.",
+      "Shifted multi-agent (LangChain) workloads to edge hardware, eliminating cloud LLM API costs for those workloads and cutting latency to sub-30ms.",
+    ],
+  },
+  {
+    name: "Scalable Video Monitoring & Edge Streaming Platform",
+    organization: "WebRTC, RTSP, VPN, Edge Gateway, Python | 2026",
+    category: "Agentic & Systems",
+    tech: ["WebRTC", "RTSP", "VPN", "Edge Gateway", "Python"],
+    featured: true,
+    note: "[ PRODUCTION // 300+ SITES ]",
+    description: [
+      "Architected an edge-to-cloud video streaming infrastructure converting raw RTSP feeds into ultra-low-latency WebRTC streams, establishing a high-throughput data pipeline essential for real-time edge AI inference.",
+      "Engineered a secure Edge Gateway + VPN networking layer, enabling distributed ML model deployment, remote management, and continuous data ingestion across 300+ active sites.",
+    ],
+  },
+  {
+    name: "Intelligent Metro Safety & Accident Detection Pipeline",
+    organization: "Pune MahaMetro",
+    category: "Computer Vision",
+    tech: ["Python", "YOLOv8", "PyTorch", "Docker", "OpenCV"],
+    featured: true,
+    note: "[ PATENTED // ZA 2025/09833 ]",
+    description: [
+      "Trained and evaluated a YOLOv8 computer vision model for real-time platform safety monitoring, reaching 95% detection accuracy on live CCTV feeds for anomaly and accident detection (basis of the patents).",
+      "Built an edge-inference agent that triggers automated safety alerts, and containerized the full ML pipeline with Docker, optimizing inference speed and hardware utilization for resource-constrained deployment.",
+    ],
+  },
+  {
+    name: "Proof-Sheet",
+    organization: "Rust · Leptos · WebAssembly | 2026",
+    category: "Web & Systems",
+    tech: ["Rust", "Leptos", "WebAssembly", "Trunk", "Canvas 2D", "Hacker News API"],
+    link: "https://proof--sheet.vercel.app/",
+    github: "https://github.com/itsVrushal/Proof-Sheet",
+    description: [
+      "Built a fully client-side editorial news sheet in Rust (Leptos 0.8 CSR) compiled to WebAssembly — no JS framework and no server, shipped as static assets on Vercel.",
+      "Wired hourly Hacker News top-5 fetching through gloo-net with a baked-in JSON snapshot fallback, so the sheet renders instantly offline and then refreshes in place.",
+      "Implemented tag inference, search, tag filtering and an expandable story index over the live set, with the palette derived from the lead story.",
+      "Drew a DPR-aware Canvas 2D ink trail that fades like drying ink (disabled under prefers-reduced-motion), and solved a glibc/musl mismatch in the Trunk build to deploy the WASM bundle on Vercel.",
+    ],
+  },
+  {
+    name: "GitHub Activity Tracker",
+    organization: "Go · Templ · HTMX | 2026",
+    category: "Web & Systems",
+    tech: ["Go", "Templ", "HTMX", "GitHub REST API", "Docker", "Go Testing"],
+    link: "https://githubactivitytracker.vercel.app/",
+    github: "https://github.com/itsVrushal/Github-activity-tracker",
+    description: [
+      "Built a Go activity reader that turns any public GitHub username into a live event feed plus a full year of contribution squares, backed by GitHub's public events and profile-contributions endpoints.",
+      "Parsed GitHub's contribution-graph HTML into a calendar model with month labels, level classes and padded week edges, alongside the paginated events API (10 pages / 300 events).",
+      "Added a 2-minute feed cache and 1-hour calendar cache, plus rate-limit detection that surfaces the reset time instead of failing silently.",
+      "Served Templ-rendered HTML fragments to HTMX and JSON from the same handlers, embedded static assets with go:embed, and shipped a multi-stage non-root Docker image with graceful shutdown and parser/handler tests.",
+    ],
+  },
   {
     name: "Doc Policy Verifier",
     organization: "Python · BM25 · NLI · Vercel | 2026",
@@ -68,27 +146,6 @@ export const projects = [
     ],
   },
   {
-    name: "Scalable Video Monitoring & Edge Streaming Platform",
-    organization: "WebRTC, RTSP, VPN, Edge Gateway, Python | 2026",
-    category: "Agentic & Systems",
-    tech: ["WebRTC", "RTSP", "VPN", "Edge Gateway", "Python"],
-    description: [
-      "Architected an edge-to-cloud video streaming infrastructure converting raw RTSP feeds into ultra-low-latency WebRTC streams, establishing a high-throughput data pipeline essential for real-time edge AI inference.",
-      "Engineered a secure Edge Gateway + VPN networking layer, enabling distributed ML model deployment, remote management, and continuous data ingestion across 300+ active sites.",
-    ],
-  },
-  {
-    name: "Multi-Agentic AI Orchestration Network",
-    organization: "PTC",
-    category: "Agentic & Systems",
-    tech: ["Python", "LangChain", "Redis", "Snowflake", "PostgreSQL", "MCP"],
-    description: [
-      "Architected an autonomous multi-agent orchestration layer using LangChain, enabling cross-database reasoning across Snowflake and PostgreSQL with dynamic task routing.",
-      "Engineered Redis-backed semantic caching delivering an 801× query speedup (31.9s → 0.03s), slashing redundant LLM API calls by 60–90% and serving cache hits at 10–50ms latency.",
-      "Built a hybrid RAG pipeline (semantic + keyword retrieval) and modular Model Context Protocol (MCP) servers, optimizing pipelines over 1.15M+ tokens with 4.8× faster responses.",
-    ],
-  },
-  {
     name: "Natural Language to Selenium Test Agent (RAG)",
     organization: "PTC",
     category: "Agentic & Systems",
@@ -100,14 +157,16 @@ export const projects = [
     ],
   },
   {
-    name: "Intelligent Metro Safety & Accident Detection Pipeline",
-    organization: "Pune MahaMetro",
-    category: "Computer Vision",
-    tech: ["Python", "YOLOv8", "PyTorch", "Docker", "OpenCV"],
+    name: "OSWorld: GIMP Evaluator Fixes (Open Source)",
+    organization: "OSWorld (computer-use agent benchmark) | PR #681",
+    category: "Agentic & Systems",
+    tech: ["Python", "OpenCV", "Pillow", "NumPy"],
+    link: "https://github.com/xlang-ai/OSWorld/pull/681",
+    linkLabel: "PR",
+    featured: true,
     description: [
-      "Developed and trained an advanced computer vision model using YOLOv8 for real-time platform safety monitoring and automated anomaly and accident detection.",
-      "Architected an intelligent edge-inference agent to process live CCTV feeds, achieving 95% detection accuracy while dynamically triggering automated safety alerts for immediate incident response.",
-      "Containerized the complete ML pipeline via Docker for scalable edge deployment, optimizing inference speed and hardware utilization for resource-constrained environments.",
+      "Fixed GIMP task evaluators in OSWorld (computer-use agent benchmark) that crashed on black or non-square images and could reward the wrong object or an all-green canvas; my patch (#511) was completed by the maintainers and merged into main via #681, with my commit retained.",
+      "Evaluators now validate the actual visible yellow triangle and preserved object pixels; added 22 offline tests (47 passing across adjacent suites), verified against the real task input images.",
     ],
   },
   {
@@ -123,27 +182,14 @@ export const projects = [
     ],
   },
   {
-    name: "Autonomous Women Safety & Harassment Surveillance",
-    organization: "Video Analytics & Public Safety",
-    category: "Computer Vision",
-    tech: ["PyTorch", "YOLOv5", "OpenCV", "Video Processing", "Real-Time Inference"],
-    colab: "https://colab.research.google.com/drive/1DCSLXlu-JABWnB6B6dR1pD4bpNibDZ0J?usp=sharing",
+    name: "Cyberbullying Detection",
+    organization: "Vishwakarma Institute of Technology",
+    category: "Deep Learning & AI",
+    tech: ["Python", "Scikit-learn", "NLP", "TF-IDF", "Ensemble Learning"],
     description: [
-      "Built an autonomous video analytics pipeline powered by a custom-trained YOLOv5 detector to classify surveillance feeds into harassment vs. safe public interactions.",
-      "Implemented frame-by-frame inference with dynamic bounding-box visual overlays, confidence thresholding, and real-time incident categorization.",
-      "Automated video compilation with OpenCV VideoWriter, exporting fully annotated incident monitoring streams for rapid security intervention.",
-    ],
-  },
-  {
-    name: "Deep Transfer Learning for Harassment Localization",
-    organization: "Computer Vision & Surveillance AI",
-    category: "Computer Vision",
-    tech: ["TensorFlow", "DenseNet121", "OpenCV", "Pascal VOC XML", "Smooth L1 Loss"],
-    colab: "https://colab.research.google.com/drive/1n-mUCxxbnIQt1k6rYJ9LxMuYIN5poOby?usp=sharing",
-    description: [
-      "Architected a deep convolutional bounding-box regression model utilizing a DenseNet121 backbone to localize physical harassment incidents in surveillance frames.",
-      "Developed a streaming batch data generator parsing Pascal VOC XML annotations with real-time coordinate normalization and image preprocessing.",
-      "Trained utilizing Smooth L1 loss and mean Intersection over Union (IoU) evaluation, featuring a custom callback to automatically checkpoint peak validation IoU weights.",
+      "Engineered an end-to-end NLP classification pipeline benchmarking 9 machine learning algorithms across 47,000+ multi-class social media and Twitter/X records.",
+      "Formulated advanced text preprocessing using tokenization, lemmatization, stop-word filtering, and TF-IDF feature extraction to capture nuanced linguistic patterns.",
+      "Achieved 92.92% accuracy and 94.5% F1-score with an optimized Ensemble Bagging Classifier, outperforming standard baseline classification models.",
     ],
   },
   {
@@ -156,6 +202,31 @@ export const projects = [
       "Architected an industrial predictive maintenance deep network utilizing stacked LSTM layers with dropout regularization to predict Remaining Useful Life (RUL) of aircraft jet engines.",
       "Engineered multi-sensor time-series pipelines on NASA C-MAPSS run-to-failure telemetry using MinMax feature scaling and 60-cycle sliding-window sequence generators.",
       "Achieved a test Mean Absolute Error (MAE) of 12.40 operational cycles and an R² score of 0.756 (75.64%) on unseen test jet engine degradation profiles.",
+    ],
+  },
+  {
+    name: "Capacitated Vehicle Routing Optimization (CVRP)",
+    organization: "Operations Research & Geospatial AI",
+    category: "Agentic & Systems",
+    tech: ["Python", "TLBO Algorithm", "Bing Maps API", "Folium", "SciPy", "Pandas"],
+    colab: "https://colab.research.google.com/drive/1pJKc40fl8vdskATPUnYom1fIVGQCf7td?usp=sharing",
+    description: [
+      "Formulated a Teaching-Learning-Based Optimization (TLBO) metaheuristic to solve the Capacitated Vehicle Routing Problem (CVRP) across distributed depots, warehouses, and delivery nodes.",
+      "Integrated Bing Maps REST API for real-time driving route matrix calculation, duration estimation, and polyline coordinate fetching under realistic road network conditions.",
+      "Enforced hard truck payload limits (4,000 kg capacity) and driver operational thresholds (9-hour maximum shift limit with 30-min per-stop delivery latency penalty).",
+      "Rendered dynamic, interactive multi-fleet GPS routes and depot markers using Folium GIS mapping for logistics visualization.",
+    ],
+  },
+  {
+    name: "Deep Transfer Learning for Harassment Localization",
+    organization: "Computer Vision & Surveillance AI",
+    category: "Computer Vision",
+    tech: ["TensorFlow", "DenseNet121", "OpenCV", "Pascal VOC XML", "Smooth L1 Loss"],
+    colab: "https://colab.research.google.com/drive/1n-mUCxxbnIQt1k6rYJ9LxMuYIN5poOby?usp=sharing",
+    description: [
+      "Architected a deep convolutional bounding-box regression model utilizing a DenseNet121 backbone to localize physical harassment incidents in surveillance frames.",
+      "Developed a streaming batch data generator parsing Pascal VOC XML annotations with real-time coordinate normalization and image preprocessing.",
+      "Trained utilizing Smooth L1 loss and mean Intersection over Union (IoU) evaluation, featuring a custom callback to automatically checkpoint peak validation IoU weights.",
     ],
   },
   {
@@ -183,27 +254,15 @@ export const projects = [
     ],
   },
   {
-    name: "Capacitated Vehicle Routing Optimization (CVRP)",
-    organization: "Operations Research & Geospatial AI",
-    category: "Agentic & Systems",
-    tech: ["Python", "TLBO Algorithm", "Bing Maps API", "Folium", "SciPy", "Pandas"],
-    colab: "https://colab.research.google.com/drive/1pJKc40fl8vdskATPUnYom1fIVGQCf7td?usp=sharing",
+    name: "Autonomous Women Safety & Harassment Surveillance",
+    organization: "Video Analytics & Public Safety",
+    category: "Computer Vision",
+    tech: ["PyTorch", "YOLOv5", "OpenCV", "Video Processing", "Real-Time Inference"],
+    colab: "https://colab.research.google.com/drive/1DCSLXlu-JABWnB6B6dR1pD4bpNibDZ0J?usp=sharing",
     description: [
-      "Formulated a Teaching-Learning-Based Optimization (TLBO) metaheuristic to solve the Capacitated Vehicle Routing Problem (CVRP) across distributed depots, warehouses, and delivery nodes.",
-      "Integrated Bing Maps REST API for real-time driving route matrix calculation, duration estimation, and polyline coordinate fetching under realistic road network conditions.",
-      "Enforced hard truck payload limits (4,000 kg capacity) and driver operational thresholds (9-hour maximum shift limit with 30-min per-stop delivery latency penalty).",
-      "Rendered dynamic, interactive multi-fleet GPS routes and depot markers using Folium GIS mapping for logistics visualization.",
-    ],
-  },
-  {
-    name: "Cyberbullying Detection",
-    organization: "Springer LNNS / Vishwakarma Institute of Technology",
-    category: "Deep Learning & AI",
-    tech: ["Python", "Scikit-learn", "NLP", "TF-IDF", "Ensemble Learning", "Springer LNNS"],
-    description: [
-      "Benchmarked 9 ML classifiers on Twitter cyberbullying data.",
-      "Bagging Classifier achieved best accuracy (92.92%) and F1 (94.5%).",
-      "Published in Springer LNNS, ICTIS 2024 (Scopus-indexed).",
+      "Built an autonomous video analytics pipeline powered by a custom-trained YOLOv5 detector to classify surveillance feeds into harassment vs. safe public interactions.",
+      "Implemented frame-by-frame inference with dynamic bounding-box visual overlays, confidence thresholding, and real-time incident categorization.",
+      "Automated video compilation with OpenCV VideoWriter, exporting fully annotated incident monitoring streams for rapid security intervention.",
     ],
   },
   {
@@ -220,12 +279,32 @@ export const projects = [
   },
 ];
 
+export const publications = [
+  {
+    title: "UNFAZEDROADS: Pothole Management System",
+    venue: "Springer, 2024 (ICRAAI 2023)",
+    role: "Co-author",
+    description:
+      "Real-time pothole detection with a public reporting portal.",
+  },
+];
+
+export const patents = [
+  {
+    title: "IoT Predictive Escalator Fall Alert System",
+    status: "Granted, South Africa (No. 2025/09833, Jul 2026)",
+    role: "Co-inventor",
+    description:
+      "Fall detection and alerting for the Pune MahaMetro safety project.",
+  },
+];
+
 export const skills = {
-  languages: ["Python", "SQL", "Java", "C", "TypeScript"],
+  languages: ["Python", "Go", "Rust", "SQL", "Java", "C", "TypeScript"],
   agentic_ai: [
     "LangChain",
     "Multi-Agent Orchestration",
-    "Hybrid RAG",
+    "Hybrid RAG (TF-IDF, BM25, embeddings)",
     "LLM Fine-Tuning & Quantization",
     "Semantic Caching",
     "Model Context Protocol (MCP)",
@@ -240,6 +319,8 @@ export const skills = {
     "DenseNet & CNNs",
     "Deep LSTM (Time-Series)",
     "NLP (TF-IDF, BM25)",
+    "Model Evaluation & Benchmarking",
+    "Experiment Design",
     "Edge Inference",
     "Roboflow",
   ],
@@ -253,6 +334,7 @@ export const skills = {
     "Edge AI Deployment",
   ],
   databases_vectors: [
+    "SQL",
     "ChromaDB",
     "Redis",
     "PostgreSQL",
@@ -264,17 +346,28 @@ export const skills = {
     "FastAPI",
     "Flask",
     "REST APIs",
+    "Go net/http",
     "WebRTC",
     "RTSP (go2rtc)",
     "Edge Gateways",
     "WireGuard / VPNs",
     "Folium / GIS APIs",
   ],
+  web_interfaces: [
+    "Leptos (Rust / WASM)",
+    "Trunk",
+    "Templ",
+    "HTMX",
+    "Canvas 2D",
+    "Responsive CSS",
+    "Vercel",
+  ],
 };
 
 export const achievements = [
   "Runner-Up at HackMITWPU'24 for an advanced video analytics solution with Maha-Metro",
-  "Published a peer-reviewed research paper in Springer Proceedings (ICTIS 2024)",
-  "Patent granted for an innovative video surveillance system",
+  "Co-authored UNFAZEDROADS: Pothole Management System (Springer, 2024, ICRAAI 2023)",
+  "Patent granted (South Africa, No. 2025/09833, Jul 2026) for an IoT Predictive Escalator Fall Alert System",
+  "Merged open-source contribution to OSWorld (GIMP evaluator fixes, PR #681)",
   "Led and mentored teams in hackathons and academic projects",
 ];

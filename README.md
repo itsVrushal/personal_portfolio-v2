@@ -15,7 +15,7 @@
 
 ## 👨‍💻 About Vrushal Patil
 
-I am an **AI & Systems Developer** based in Pune, India, currently pursuing my B.Tech in Artificial Intelligence and Data Science at **Vishwakarma Institute of Technology (VIT Pune)** (*CGPA: 9.14*).
+I am an **AI & Systems Developer** based in Pune, India, holding a B.Tech in Artificial Intelligence and Data Science from **Vishwakarma Institute of Technology (VIT Pune)** (*CGPA: 9.14*).
 
 My engineering focus centers on high-performance applied AI, low-latency infrastructure, distributed systems, and polyglot software craftsmanship across **Python, Go, Rust, and TypeScript**.
 
@@ -24,10 +24,10 @@ My engineering focus centers on high-performance applied AI, low-latency infrast
 - **LentraAI** — *Software Engineer* `(October 2026 – Present)`
   - Building a Business Rules Engine (BRE) in Rust while deepening expertise in idiomatic Rust, memory safety, and low-latency systems design.
   - Contributing to open-source repositories and shipping independent AI, Rust/WASM, Go, and Python engineering projects alongside core work.
-- **AutonexAI360** — *ML Developer* `(July 2026 – Sept 2026)`
+- **AutonexAI360** — *AI Engineering Intern* `(July 2026 – Sept 2026)`
   - Architected evaluation pipelines and automated benchmarking functions to measure frontier ML model outputs across continuous training iterations.
   - Implemented inference accuracy regression test suites to ensure model stability prior to production deployment.
-- **PTC Pune** — *AI Engineering Intern* `(July 2025 – June 2026)`
+- **PTC Pune** — *Intern* `(July 2025 – June 2026)`
   - Designed an autonomous multi-agent orchestration layer (LangChain) routing cross-database reasoning across Snowflake and PostgreSQL.
   - Benchmarked and shipped Redis-backed semantic caching: **801× query speedup** (31.9s → 0.03s), **60–90% reduction in redundant LLM API calls**, and **10–50ms cache-hit latency**.
   - Built hybrid RAG pipelines (semantic + BM25 keyword retrieval) with a 92% cache hit rate; developed modular Model Context Protocol (MCP) servers.
@@ -36,7 +36,7 @@ My engineering focus centers on high-performance applied AI, low-latency infrast
 ### 🏆 Recognitions & Open Source
 
 - **Patents Granted**: Awarded patents for video surveillance and real-time public transit safety systems.
-- **Springer Publication**: Published peer-reviewed research on NLP and ensemble machine learning in *Springer LNNS, ICTIS 2024* (Scopus-indexed).
+- **Springer Publication**: Co-authored *UNFAZEDROADS: Pothole Management System*, published in *Springer (ICRAAI 2023 / 2024)*.
 - **OSWorld Benchmark Contributor**: Fixed and stabilized GIMP task evaluators in the OSWorld computer-use agent benchmark ([PR #681 merged into `main`](https://github.com/xlang-ai/OSWorld/pull/681)).
 - **HackMITWPU '24**: Runner-up for an edge-inference platform safety system deployed with Pune Maha-Metro.
 

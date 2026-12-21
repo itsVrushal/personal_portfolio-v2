@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { skills } from "@/lib/data";
 import { AsciiDivider } from "./AsciiDivider";
 import { FadeIn } from "./FadeIn";
 
@@ -16,25 +17,33 @@ const SKILL_ROWS: readonly SkillRow[] = [
     category: "Agentic AI & RAG",
     level: 9,
     maxLevel: 10,
-    items: "LangChain, Multi-Agent Routing, Hybrid RAG, MCP, Semantic Caching",
+    items: skills.agentic_ai.join(", "),
   },
   {
     category: "Systems & Backend",
     level: 9,
     maxLevel: 10,
-    items: "Python, Go (net/http, Templ), FastAPI, Redis, PostgreSQL, Snowflake",
+    items: [
+      ...skills.languages.slice(0, 4),
+      ...skills.databases_vectors.slice(1, 5),
+      ...skills.backend_networking.slice(0, 3),
+    ].join(", "),
   },
   {
     category: "ML & Vision",
     level: 8,
     maxLevel: 10,
-    items: "PyTorch, YOLOv8, OpenCV, TensorFlow, Model Eval & Quantization",
+    items: skills.ml_vision.join(", "),
   },
   {
     category: "Web & Edge Infra",
     level: 8,
     maxLevel: 10,
-    items: "Rust (Leptos/WASM), TypeScript, Next.js, HTMX, Docker, WebRTC/RTSP",
+    items: [
+      ...skills.web_interfaces,
+      ...skills.mlops_infra.slice(0, 4),
+      ...skills.backend_networking.slice(4, 7),
+    ].join(", "),
   },
 ];
 

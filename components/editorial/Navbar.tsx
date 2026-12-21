@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useSyncExternalStore } from "react";
+import { personalInfo } from "@/lib/data";
 
 const NAV_LINKS = [
   { href: "#about", code: "//01", label: "01 About" },
@@ -55,7 +56,7 @@ export function Navbar() {
             href="#about"
             className="font-mono text-sm font-medium text-[var(--ink)] transition-colors duration-150 hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-2"
           >
-            {"/vrushal/"}
+            {`/${personalInfo.name.split(" ")[0].toLowerCase()}/`}
           </a>
           <span className="inline-flex items-center gap-1.5 border border-[var(--ink)]/25 px-2 py-0.5 font-mono text-[11px] leading-none text-[var(--ink)]">
             <span

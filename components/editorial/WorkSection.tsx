@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { personalInfo, projects, type Project } from "@/lib/data";
 import { AsciiDivider } from "./AsciiDivider";
 
 interface ProjectLink {
@@ -20,61 +21,6 @@ interface EditorialProject {
   stickyTopClass: string;
 }
 
-const PROJECTS: readonly EditorialProject[] = [
-  {
-    id: "project-a",
-    code: "[A]",
-    shortCode: "//A",
-    title: "Multi-Agentic AI Orchestration Network (PTC)",
-    description:
-      "Autonomous LangChain cross-database router over Snowflake and PostgreSQL with Redis semantic caching delivering an 801× speedup (31.9s → 0.03s) and 10–50ms cache hits across 1.15M+ tokens.",
-    tags: ["Python", "LangChain", "Redis", "Snowflake", "PostgreSQL", "MCP"],
-    links: [],
-    note: "[ INTERNAL // PTC PUNE ]",
-    stickyTopClass: "lg:top-20",
-  },
-  {
-    id: "project-b",
-    code: "[B]",
-    shortCode: "//B",
-    title: "Scalable Video Monitoring & Edge Streaming Platform",
-    description:
-      "Edge-to-cloud video infrastructure converting raw RTSP feeds into ultra-low-latency WebRTC streams over a secure Edge Gateway and VPN layer across 300+ active sites.",
-    tags: ["WebRTC", "RTSP", "VPN", "Edge Gateway", "Python"],
-    links: [],
-    note: "[ PRODUCTION // 300+ SITES ]",
-    stickyTopClass: "lg:top-24",
-  },
-  {
-    id: "project-c",
-    code: "[C]",
-    shortCode: "//C",
-    title: "Intelligent Metro Safety & Accident Detection (Pune MahaMetro)",
-    description:
-      "Dockerized YOLOv8 edge-inference pipeline for real-time CCTV platform safety monitoring at 95% detection accuracy — the technical basis for granted South Africa Patent No. 2025/09833.",
-    tags: ["Python", "YOLOv8", "PyTorch", "Docker", "OpenCV"],
-    links: [],
-    note: "[ PATENTED // ZA 2025/09833 ]",
-    stickyTopClass: "lg:top-28",
-  },
-  {
-    id: "project-d",
-    code: "[D]",
-    shortCode: "//D",
-    title: "OSWorld: GIMP Evaluator Fixes",
-    description:
-      "Fixed image-evaluator edge cases and added 22 offline regression tests (47 passing across adjacent suites) for the OSWorld computer-use agent benchmark (merged into main via PR #681).",
-    tags: ["Python", "OpenCV", "Pillow", "NumPy", "Pytest"],
-    links: [
-      {
-        label: "View PR",
-        href: "https://github.com/xlang-ai/OSWorld/pull/681",
-      },
-    ],
-    stickyTopClass: "lg:top-32",
-  },
-];
-
 interface AdditionalProject {
   index: string;
   title: string;
@@ -83,173 +29,56 @@ interface AdditionalProject {
   links: readonly ProjectLink[];
 }
 
-const ADDITIONAL_PROJECTS: readonly AdditionalProject[] = [
-  {
-    index: "01",
-    title: "Edge AI Inference & MLOps Pipeline",
-    hook: "3.4× throughput · sub-30ms",
-    summary:
-      "Fine-tuned and deployed quantized models across NVIDIA DGX Spark and ARM edge nodes, shifting LangChain workloads off cloud APIs.",
-    links: [],
-  },
-  {
-    index: "02",
-    title: "Proof-Sheet",
-    hook: "Rust · Leptos · WASM",
-    summary:
-      "Client-side editorial Hacker News reader compiled to WebAssembly with offline JSON snapshot fallback and Canvas 2D ink trail.",
-    links: [
-      { label: "Live", href: "https://proof--sheet.vercel.app/" },
-      { label: "Source", href: "https://github.com/itsVrushal/Proof-Sheet" },
-    ],
-  },
-  {
-    index: "03",
-    title: "GitHub Activity Tracker",
-    hook: "Go · Templ · HTMX",
-    summary:
-      "Activity reader turning any GitHub username into a live event feed and annual contribution calendar with in-memory caching.",
-    links: [
-      { label: "Live", href: "https://githubactivitytracker.vercel.app/" },
-      {
-        label: "Source",
-        href: "https://github.com/itsVrushal/Github-activity-tracker",
-      },
-    ],
-  },
-  {
-    index: "04",
-    title: "Doc Policy Verifier",
-    hook: "Python · BM25 · NLI",
-    summary:
-      "Deterministic zero-dependency Python 3 claim verifier checking AI answers against policy docs across 5 verdicts, with optional BM25 + DeBERTa NLI mode and Vercel web demo.",
-    links: [
-      {
-        label: "Live",
-        href: "https://ai-answer-verifier-from-document-po.vercel.app",
-      },
-      {
-        label: "Source",
-        href: "https://github.com/itsVrushal/AI-answer-verifier-from-document-policy",
-      },
-    ],
-  },
-  {
-    index: "05",
-    title: "Natural Language to Selenium Test Agent",
-    hook: "80% less QA effort · PTC",
-    summary:
-      "RAG-based agent with ChromaDB and Redis semantic caching translating specs into self-correcting Selenium test scripts 3× faster.",
-    links: [],
-  },
-  {
-    index: "06",
-    title: "Real-Time Pothole Detection & Road Assessment",
-    hook: "YOLOv8m · 75–90 FPS",
-    summary:
-      "Trained YOLOv8m road-surface detector achieving 11–14ms GPU inference per frame for automated onboard road condition audits.",
-    links: [
-      {
-        label: "Colab",
-        href: "https://colab.research.google.com/drive/1ch5FIPDii44S8kyYiUnjZxil9OzGMVtA?usp=sharing",
-      },
-    ],
-  },
-  {
-    index: "07",
-    title: "Cyberbullying Detection",
-    hook: "Springer LNNS · 92.92% acc",
-    summary:
-      "Benchmarked 9 ML classifiers across 47,000+ social records with TF-IDF and Ensemble Bagging (94.5% F1), published at ICTIS 2024.",
-    links: [],
-  },
-  {
-    index: "08",
-    title: "Turbofan Jet Engine Predictive Maintenance (RUL)",
-    hook: "Stacked LSTM · NASA C-MAPSS",
-    summary:
-      "Multi-sensor 60-cycle sliding-window LSTM predicting Remaining Useful Life with 12.40 MAE and 0.756 R².",
-    links: [
-      {
-        label: "Colab",
-        href: "https://colab.research.google.com/drive/1maDLJrOS7Zj-Z8gQJtRt1I0kbTxj6c4B?usp=sharing",
-      },
-    ],
-  },
-  {
-    index: "09",
-    title: "Capacitated Vehicle Routing Optimization (CVRP)",
-    hook: "TLBO · Bing Maps · Folium",
-    summary:
-      "Metaheuristic fleet router enforcing 4,000 kg payload and 9-hour shift constraints with live Bing Maps distance matrices.",
-    links: [
-      {
-        label: "Colab",
-        href: "https://colab.research.google.com/drive/1pJKc40fl8vdskATPUnYom1fIVGQCf7td?usp=sharing",
-      },
-    ],
-  },
-  {
-    index: "10",
-    title: "Deep Transfer Learning for Harassment Localization",
-    hook: "DenseNet121 · Smooth L1",
-    summary:
-      "Bounding-box regression over Pascal VOC XML surveillance annotations with mean IoU checkpointing.",
-    links: [
-      {
-        label: "Colab",
-        href: "https://colab.research.google.com/drive/1n-mUCxxbnIQt1k6rYJ9LxMuYIN5poOby?usp=sharing",
-      },
-    ],
-  },
-  {
-    index: "11",
-    title: "Parkinson's Disease Detection via Spiral Drawings",
-    hook: "CNN · 93% accuracy",
-    summary:
-      "Non-invasive screening pipeline classifying motor tremor patterns in hand-drawn spirals and waves.",
-    links: [
-      {
-        label: "Colab",
-        href: "https://colab.research.google.com/drive/1eLHgAEEaCyGjWD1bzy8d65srvwGPzCLu?usp=sharing",
-      },
-    ],
-  },
-  {
-    index: "12",
-    title: "Protein Structural Classification",
-    hook: "16k+ PDB structures · 87.87%",
-    summary:
-      "Benchmarked 9 classifiers across crystallographic attributes from the Protein Data Bank with 10-fold cross-validation.",
-    links: [
-      {
-        label: "Colab",
-        href: "https://colab.research.google.com/drive/1zUUGLhsI5GhiXumNV0HoK-O3i1x3F55X?usp=sharing",
-      },
-    ],
-  },
-  {
-    index: "13",
-    title: "Autonomous Women Safety Surveillance",
-    hook: "YOLOv5 · OpenCV",
-    summary:
-      "Frame-by-frame YOLOv5 surveillance classifier exporting annotated incident monitoring streams.",
-    links: [
-      {
-        label: "Colab",
-        href: "https://colab.research.google.com/drive/1DCSLXlu-JABWnB6B6dR1pD4bpNibDZ0J?usp=sharing",
-      },
-    ],
-  },
-  {
-    index: "14",
-    title: "Skin Cancer Detection using Machine Learning",
-    hook: "CNN · VIT Pune",
-    summary:
-      "Image-based preliminary dermatological screening model built for low-resource clinical triage.",
-    links: [],
-  },
-];
+const STICKY_TOP_CLASSES = [
+  "lg:top-20",
+  "lg:top-24",
+  "lg:top-28",
+  "lg:top-32",
+] as const;
+
+function getProjectLinks(project: Project): ProjectLink[] {
+  const links: ProjectLink[] = [];
+  if (project.link) {
+    links.push({
+      label: project.linkLabel === "PR" ? "View PR" : (project.linkLabel ?? "Live"),
+      href: project.link,
+    });
+  }
+  if (project.github) {
+    links.push({ label: "Source", href: project.github });
+  }
+  if (project.colab) {
+    links.push({ label: "Colab", href: project.colab });
+  }
+  return links;
+}
+
+const PROJECTS: readonly EditorialProject[] = projects
+  .filter((p) => p.featured)
+  .map((p, idx) => {
+    const letter = String.fromCharCode(65 + idx);
+    return {
+      id: `project-${letter.toLowerCase()}`,
+      code: `[${letter}]`,
+      shortCode: `//${letter}`,
+      title: p.name,
+      description: p.description.join(" "),
+      tags: p.tech,
+      links: getProjectLinks(p),
+      note: p.note,
+      stickyTopClass: STICKY_TOP_CLASSES[idx % STICKY_TOP_CLASSES.length],
+    };
+  });
+
+const ADDITIONAL_PROJECTS: readonly AdditionalProject[] = projects
+  .filter((p) => !p.featured)
+  .map((p, idx) => ({
+    index: String(idx + 1).padStart(2, "0"),
+    title: p.name,
+    hook: p.organization,
+    summary: p.description[0] ?? "",
+    links: getProjectLinks(p),
+  }));
 
 export function WorkSection() {
   const [activeId, setActiveId] = useState<string>(PROJECTS[0].id);
@@ -460,12 +289,12 @@ export function WorkSection() {
           </p>
           <div className="pt-2">
             <a
-              href="https://github.com/itsVrushal"
+              href={`https://${personalInfo.github}`}
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-1 font-mono text-xs text-[var(--ink)] underline-offset-4 transition-colors duration-150 hover:text-[var(--accent)] hover:underline focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-2"
             >
-              <span>{"[ github.com/itsVrushal"}</span>
+              <span>{`[ ${personalInfo.github}`}</span>
               <span
                 aria-hidden="true"
                 className="arrow-shift inline-block transition-transform duration-150 group-hover:translate-x-0.5"

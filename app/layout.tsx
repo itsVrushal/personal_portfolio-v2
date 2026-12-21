@@ -15,7 +15,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const metaTitle = `${personalInfo.name} | ${personalInfo.title}`;
-const metaDescription = `${personalInfo.name} is an ${personalInfo.title} based in Pune, India (${education.degree}, CGPA ${education.cgpa}). Experience at LentraAI, AutonexAI360, and PTC Pune building a Rust BRE engine, multi-agent AI orchestration, Hybrid RAG, Redis semantic caching (801× speedup), edge AI, and computer vision systems. Published in Springer LNNS with a granted patent.`;
+const metaDescription = `${personalInfo.name} is an ${personalInfo.title} based in Pune, India (${education.degree}, CGPA ${education.cgpa}). Experience at LentraAI, AutonexAI360, and PTC Pune building a Rust BRE engine, multi-agent AI orchestration, Hybrid RAG, Redis semantic caching (801× speedup), edge AI, and computer vision systems. Published in Springer with a granted patent.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

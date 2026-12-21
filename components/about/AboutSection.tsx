@@ -80,8 +80,8 @@ export default function AboutSection() {
               isNight ? "text-slate-200 drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)]" : "text-text-lo"
             }`}>
               AI &amp; Systems Developer building intelligent systems that bridge complex
-              backend infrastructure and scalable machine learning. Currently completing a
-              B.Tech in Artificial Intelligence and Data Science at {education.institution}.
+              backend infrastructure and scalable machine learning. B.Tech graduate in
+              Artificial Intelligence and Data Science from {education.institution}.
             </p>
           </div>
 

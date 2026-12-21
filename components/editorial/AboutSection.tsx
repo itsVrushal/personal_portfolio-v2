@@ -1,12 +1,22 @@
 import React from "react";
+import { education, experience, patents, publications } from "@/lib/data";
 import { AsciiDivider } from "./AsciiDivider";
 import { PixelPortrait } from "./PixelPortrait";
 
 const METADATA_ITEMS = [
-  { label: "DEGREE", value: "B.Tech AI & DS · 9.14 CGPA" },
-  { label: "EXPERIENCE", value: "LentraAI · AutonexAI360 · PTC Pune" },
-  { label: "PATENT", value: "ZA No. 2025/09833" },
-  { label: "PUBLICATION", value: "Springer LNNS · OSWorld" },
+  { label: "DEGREE", value: `B.Tech AI & DS · ${education.cgpa} CGPA` },
+  {
+    label: "EXPERIENCE",
+    value: experience.roles.map((r) => r.company).join(" · "),
+  },
+  {
+    label: "PATENT",
+    value: patents[0]?.status ?? "Granted Patent",
+  },
+  {
+    label: "PUBLICATION",
+    value: `${publications[0]?.venue ?? "Springer"} · OSWorld`,
+  },
 ] as const;
 
 export function AboutSection() {
@@ -39,23 +49,25 @@ export function AboutSection() {
             style={{ animationDelay: "90ms" }}
             className="animate-fade-in max-w-3xl font-sans text-base leading-relaxed text-[var(--ink)]/85 text-pretty sm:text-lg"
           >
-            I&apos;m wrapping up my B.Tech in AI &amp; Data Science at VIT Pune (
+            I graduated with a {education.degree} from {education.institution} (
             <span className="highlight-sweep bg-[var(--accent)]/15 px-1 font-medium text-[var(--ink)]">
-              9.14 CGPA
+              {education.cgpa} CGPA
             </span>
             ), and I spend most of my time making AI and backend systems faster
-            and leaner. Currently at LentraAI, I&apos;m learning Rust and
-            building a Business Rules Engine (BRE) while contributing to open
-            source and shipping personal projects. Previously, at PTC Pune I
-            built multi-agent LangChain routers and MCP servers with Redis
-            semantic caching that cut query latency by{" "}
+            and leaner. Currently at {experience.roles[0]?.company}, I&apos;m
+            learning Rust and building a Business Rules Engine (BRE) while
+            contributing to open source and shipping personal projects.
+            Previously, at {experience.roles[2]?.company} I built multi-agent
+            LangChain routers and MCP servers with Redis semantic caching that
+            cut query latency by{" "}
             <span className="highlight-sweep bg-[var(--accent)]/15 px-1 font-medium text-[var(--ink)]">
               801×
             </span>
-            , and worked on model evaluation and regression pipelines at
-            AutonexAI360. Along the way, I&apos;ve co-invented a
-            granted IoT safety patent (South Africa No. 2025/09833), published in
-            Springer LNNS, and contributed fixes to OSWorld.
+            , and worked on model evaluation and regression pipelines as an{" "}
+            {experience.roles[1]?.role} at {experience.roles[1]?.company}. Along
+            the way, I&apos;ve co-invented a granted IoT safety patent (
+            {patents[0]?.status}), published in Springer (ICRAAI), and
+            contributed fixes to OSWorld.
           </p>
 
           <div

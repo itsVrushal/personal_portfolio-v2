@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { personalInfo } from "@/lib/data";
 import { AsciiDivider } from "./AsciiDivider";
 import { FadeIn } from "./FadeIn";
 
-const EMAIL = "pvrushal.2005@gmail.com";
+const EMAIL = personalInfo.email;
 
 const SOCIAL_LINKS = [
-  { label: "GitHub", href: "https://github.com/itsVrushal" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/vrushal-patil" },
+  { label: "GitHub", href: `https://${personalInfo.github}` },
+  { label: "LinkedIn", href: `https://${personalInfo.linkedin}` },
 ] as const;
 
 export function ContactSection() {
@@ -136,7 +137,7 @@ export function ContactSection() {
       <FadeIn delayMs={120}>
         <footer className="mt-12 border-t border-[var(--ink)]/20 pt-6 font-mono text-xs text-[var(--muted)]">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <span>┌─ VRUSHAL PATIL // PUNE, IN ─┐</span>
+            <span>{`┌─ ${personalInfo.name.toUpperCase()} // ${personalInfo.location.toUpperCase()} ─┐`}</span>
             <span>EOF // ZERO BLOAT EDITORIAL</span>
           </div>
         </footer>

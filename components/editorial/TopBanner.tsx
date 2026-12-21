@@ -1,7 +1,7 @@
 import React from "react";
+import { education, personalInfo } from "@/lib/data";
 
-const BANNER_TEXT =
-  "SYS::VRUSHAL_PATIL // AI & SYSTEMS DEVELOPER // PUNE, IN // 9.14 CGPA // OPEN TO ROLES";
+const BANNER_TEXT = `SYS::${personalInfo.name.toUpperCase().replace(/\s+/g, "_")} // ${personalInfo.title.toUpperCase()} // ${personalInfo.location.toUpperCase()} // ${education.cgpa} CGPA // OPEN TO ROLES`;
 
 export function TopBanner() {
   return (
