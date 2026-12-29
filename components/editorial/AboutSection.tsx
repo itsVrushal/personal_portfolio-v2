@@ -1,39 +1,51 @@
 import React from "react";
-import { education, experience, publications } from "@/lib/data";
+import { education, experience, patents, publications } from "@/lib/data";
 import { AsciiDivider } from "./AsciiDivider";
 import { PixelPortrait } from "./PixelPortrait";
 
-const METADATA_ITEMS = [
+const METADATA_ITEMS: readonly {
+  label: string;
+  value: string;
+  href?: string;
+}[] = [
   { label: "DEGREE", value: `B.Tech AI & DS · ${education.cgpa} CGPA` },
   {
     label: "OPEN SOURCE",
-    value: "OSWorld · PR #681 (Merged)",
+    value: "OSWorld (3 Merged PRs) · Supabase Wrappers",
   },
   {
     label: "PUBLICATION",
     value: publications[0]?.venue ?? "Springer (ICRAAI 2023)",
+    href: publications[0]?.link,
   },
   {
     label: "PATENT",
     value: "Co-inventor · ZA No. 2025/09833",
+    href: patents[0]?.link,
   },
-] as const;
+];
 
 const TOP_PROOF_LINKS = [
   {
-    tag: "OPEN SOURCE",
-    title: "OSWorld PR #681",
-    subtitle: "GIMP evaluator fixes merged to main",
+    tag: "OPEN SOURCE · MERGED",
+    title: "OSWorld (PRs #681, #714, #726)",
+    subtitle: "GIMP & Chrome evaluator fixes + dark-mode tests",
     href: "https://github.com/xlang-ai/OSWorld/pull/681",
   },
   {
-    tag: "LIVE DEMO",
+    tag: "OPEN SOURCE · RUST",
+    title: "Supabase Wrappers (PR #705)",
+    subtitle: "Merged paddle_fdw fix; open PR #708 & issues #706/#707",
+    href: "https://github.com/supabase/wrappers/pull/705",
+  },
+  {
+    tag: "LIVE DEMO · RUST/WASM",
     title: "Proof-Sheet",
     subtitle: "Rust + Leptos compiled to WebAssembly",
     href: "https://proof--sheet.vercel.app/",
   },
   {
-    tag: "LIVE DEMO",
+    tag: "LIVE DEMO · PYTHON/NLI",
     title: "Doc Policy Verifier",
     subtitle: "Python BM25 + DeBERTa NLI claim verifier",
     href: "https://ai-answer-verifier-from-document-po.vercel.app",
@@ -45,16 +57,16 @@ export function AboutSection() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="scroll-mt-16 py-10 pb-20 sm:py-14 sm:pb-24 lg:flex lg:min-h-[calc(100dvh-5.5rem)] lg:flex-col lg:justify-center"
+      className="scroll-mt-16 pt-10 pb-12 sm:pt-12 sm:pb-16"
     >
-      <AsciiDivider label="//01 ABOUT" className="mb-8" />
+      <AsciiDivider label="//01 ABOUT" className="mb-7" />
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
-        <div className="min-w-0 space-y-6 lg:col-span-7">
+        <div className="min-w-0 space-y-5 lg:col-span-7">
           <h1
             id="about-heading"
             style={{ animationDelay: "0ms" }}
-            className="animate-fade-in min-w-0 break-words font-sans text-3xl font-semibold leading-[1.08] tracking-tight text-[var(--ink)] text-balance sm:text-5xl lg:text-[3.1rem]"
+            className="animate-fade-in min-w-0 break-words font-sans text-3xl font-semibold leading-[1.08] tracking-tight text-[var(--ink)] text-balance sm:text-4xl lg:text-[2.65rem]"
           >
             I build low-latency AI systems, edge infrastructure, and zero-bloat
             web tools.
@@ -68,7 +80,7 @@ export function AboutSection() {
 
           <p
             style={{ animationDelay: "90ms" }}
-            className="animate-fade-in max-w-3xl font-sans text-base leading-relaxed text-[var(--ink)]/85 text-pretty sm:text-lg"
+            className="animate-fade-in max-w-3xl font-sans text-sm leading-relaxed text-[var(--ink)]/85 text-pretty sm:text-base"
           >
             I graduated with a {education.degree} from {education.institution} (
             <span className="highlight-sweep bg-[var(--accent)]/15 px-1 font-medium text-[var(--ink)]">
@@ -84,12 +96,12 @@ export function AboutSection() {
             {experience.roles[1]?.role} at {experience.roles[1]?.company}. Along
             the way, I&apos;ve co-invented an IoT safety patent (South Africa
             No. 2025/09833), published in Springer (ICRAAI), and contributed
-            fixes to OSWorld.
+            merged fixes to OSWorld and supabase/wrappers.
           </p>
 
           <div
             style={{ animationDelay: "150ms" }}
-            className="animate-fade-in grid grid-cols-1 gap-2.5 sm:grid-cols-3"
+            className="animate-fade-in grid grid-cols-1 gap-2.5 sm:grid-cols-2"
           >
             {TOP_PROOF_LINKS.map((proof) => (
               <a
@@ -97,7 +109,7 @@ export function AboutSection() {
                 href={proof.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col justify-between border border-[var(--ink)]/25 bg-[var(--surface)] p-3 transition-colors duration-150 hover:border-[var(--accent)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-2"
+                className="group flex flex-col justify-between border border-[var(--ink)]/25 bg-[var(--surface)] p-2.5 transition-colors duration-150 hover:border-[var(--accent)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-2"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-[10px] font-medium text-[var(--accent)]">
@@ -159,13 +171,30 @@ export function AboutSection() {
             {METADATA_ITEMS.map((item) => (
               <div
                 key={item.label}
-                className="border-r border-b border-[var(--ink)]/25 px-4 py-3"
+                className="border-r border-b border-[var(--ink)]/25 px-3.5 py-2"
               >
                 <dt className="font-mono text-[11px] text-[var(--muted)]">
                   {item.label}
                 </dt>
                 <dd className="mt-0.5 font-mono text-xs text-[var(--ink)]">
-                  {item.value}
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-1 underline decoration-[var(--ink)]/30 underline-offset-4 transition-colors duration-150 hover:text-[var(--accent)] hover:decoration-[var(--accent)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-2"
+                    >
+                      <span>{item.value}</span>
+                      <span
+                        aria-hidden="true"
+                        className="inline-block transition-transform duration-150 group-hover:translate-x-0.5"
+                      >
+                        {"→"}
+                      </span>
+                    </a>
+                  ) : (
+                    item.value
+                  )}
                 </dd>
               </div>
             ))}

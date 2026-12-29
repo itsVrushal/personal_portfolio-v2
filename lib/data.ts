@@ -71,22 +71,45 @@ export interface Project {
   github?: string;
   link?: string;
   linkLabel?: string;
+  extraLinks?: { label: string; href: string }[];
   featured?: boolean;
   note?: string;
 }
 
 export const projects: Project[] = [
   {
-    name: "OSWorld: GIMP Evaluator Fixes (Open Source)",
-    organization: "OSWorld (computer-use agent benchmark) | PR #681",
+    name: "OSWorld: Evaluator & Regression Fixes (Open Source)",
+    organization: "OSWorld (computer-use agent benchmark) | PRs #681, #714, #726",
     category: "Agentic & Systems",
-    tech: ["Python", "OpenCV", "Pillow", "NumPy"],
+    tech: ["Python", "OpenCV", "Pillow", "SQLite", "Pytest"],
     link: "https://github.com/xlang-ai/OSWorld/pull/681",
-    linkLabel: "PR",
+    linkLabel: "PR #681",
+    extraLinks: [
+      { label: "PR #714", href: "https://github.com/xlang-ai/OSWorld/pull/714" },
+      { label: "PR #726", href: "https://github.com/xlang-ai/OSWorld/pull/726" },
+    ],
     featured: true,
     description: [
-      "Fixed GIMP task evaluators in OSWorld (computer-use agent benchmark) that crashed on black or non-square images and could reward the wrong object or an all-green canvas; my patch (#511) was completed by the maintainers and merged into main via #681, with my commit retained.",
-      "Evaluators now validate the actual visible yellow triangle and preserved object pixels; added 22 offline tests (47 passing across adjacent suites), verified against the real task input images.",
+      "Merged three PRs into xlang-ai/OSWorld: fixed GIMP task evaluators (#681) that crashed on black or non-square images and could reward the wrong object, adding 22 offline tests.",
+      "Improved Chrome evaluator getters, metrics, and guest-side SQLite backup (#714), and added Chrome appearance and dark-mode task regression test coverage (#726).",
+    ],
+  },
+  {
+    name: "Supabase Wrappers: Rust FDW Error-Handling Fixes (Open Source)",
+    organization: "supabase/wrappers | PR #705 (Merged), PR #708 (Open), Issues #706–#707",
+    category: "Web & Systems",
+    tech: ["Rust", "PostgreSQL FDW", "Error Handling", "WASM FDW", "DuckDB FDW"],
+    link: "https://github.com/supabase/wrappers/pull/705",
+    linkLabel: "PR #705 (Merged)",
+    extraLinks: [
+      { label: "PR #708 (Open)", href: "https://github.com/supabase/wrappers/pull/708" },
+      { label: "Issue #706", href: "https://github.com/supabase/wrappers/issues/706" },
+      { label: "Issue #707", href: "https://github.com/supabase/wrappers/issues/707" },
+    ],
+    featured: true,
+    description: [
+      "Merged PR #705 in supabase/wrappers to return Err instead of panicking in paddle_fdw::delete().",
+      "Filed issues #706 and #707 and opened PR #708 to replace .unwrap()/.expect() panics with proper error propagation in wasm_fdw (invalid HTTP headers) and duckdb_fdw (missing MotherDuck tokens).",
     ],
   },
   {
@@ -301,6 +324,7 @@ export const publications = [
     title: "UNFAZEDROADS: Pothole Management System",
     venue: "Springer, 2024 (ICRAAI 2023)",
     role: "Co-author",
+    link: "https://link.springer.com/chapter/10.1007/978-981-97-1111-6_2",
     description:
       "Real-time pothole detection with a public reporting portal.",
   },
@@ -311,6 +335,7 @@ export const patents = [
     title: "IoT Predictive Escalator Fall Alert System",
     status: "Granted, South Africa (No. 2025/09833, Jul 2026)",
     role: "Co-inventor",
+    link: "https://drive.google.com/file/d/1aHgTrwLYxOkHq2i4WGTCHEHVvNeUbrAk/view?usp=sharing",
     description:
       "Fall detection and alerting for the Pune MahaMetro safety project.",
   },
@@ -403,6 +428,6 @@ export const achievements = [
   "Runner-Up at HackMITWPU'24 for an advanced video analytics solution with Maha-Metro",
   "Co-authored UNFAZEDROADS: Pothole Management System (Springer, 2024, ICRAAI 2023)",
   "Patent granted (South Africa, No. 2025/09833, Jul 2026) for an IoT Predictive Escalator Fall Alert System",
-  "Merged open-source contribution to OSWorld (GIMP evaluator fixes, PR #681)",
+  "Merged open-source contributions to OSWorld (PRs #681, #714, #726) and supabase/wrappers (PR #705)",
   "Led and mentored teams in hackathons and academic projects",
 ];

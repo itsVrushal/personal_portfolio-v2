@@ -44,6 +44,9 @@ function getProjectLinks(project: Project): ProjectLink[] {
       href: project.link,
     });
   }
+  if (project.extraLinks) {
+    links.push(...project.extraLinks);
+  }
   if (project.github) {
     links.push({ label: "Source", href: project.github });
   }
@@ -143,7 +146,7 @@ export function WorkSection() {
           <div className="space-y-2">
             <div className="flex items-baseline justify-between gap-2">
               <span className="font-mono text-xs text-[var(--muted)]">
-                {"[ 04 INDEXED ]"}
+                {`[ ${String(PROJECTS.length).padStart(2, "0")} INDEXED ]`}
               </span>
               <span className="font-mono text-xs text-[var(--accent)]">
                 {PROJECTS.find((p) => p.id === activeId)?.code ?? "[A]"}

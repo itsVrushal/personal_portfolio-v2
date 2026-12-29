@@ -63,6 +63,7 @@ export function buildJsonLd() {
     headline: pub.title,
     name: pub.title,
     description: pub.description,
+    url: pub.link,
     isPartOf: {
       "@type": "PublicationIssue",
       name: pub.venue,
@@ -75,6 +76,7 @@ export function buildJsonLd() {
     "@id": `${SITE_URL}/#patent-${idx + 1}`,
     name: pat.title,
     description: `${pat.status}. ${pat.description}`,
+    url: pat.link,
     additionalType: "https://schema.org/Patent",
     creator: { "@id": personId },
   }));
@@ -180,7 +182,7 @@ export function buildLlmsTxt(): string {
 - **Experience:** ${experience.years}+ years across Systems & BRE Engineering in Rust (LentraAI), ML Evaluation (AutonexAI360), and AI Engineering (PTC Pune)
 - **Engineering Focus:** Redis-backed semantic caching, hybrid RAG retrieval, MCP servers, edge video streaming, and Rust/Go/Python systems
 - **Research & IP:** Peer-reviewed Springer publication (UNFAZEDROADS, ICRAAI 2023) & 1 granted patent (South Africa No. 2025/09833)
-- **Open Source:** Merged PR #681 in [xlang-ai/OSWorld](https://github.com/xlang-ai/OSWorld/pull/681) (GIMP computer-use agent benchmark evaluators)
+- **Open Source:** Merged PRs [#681](https://github.com/xlang-ai/OSWorld/pull/681), [#714](https://github.com/xlang-ai/OSWorld/pull/714), and [#726](https://github.com/xlang-ai/OSWorld/pull/726) in xlang-ai/OSWorld; merged PR [#705](https://github.com/supabase/wrappers/pull/705) (plus open PR [#708](https://github.com/supabase/wrappers/pull/708) and issues #706–#707) in supabase/wrappers
 
 ## Experience
 ${experience.roles
@@ -237,14 +239,14 @@ export function buildLlmsFullTxt(): string {
   const publicationsBlock = publications
     .map(
       (pub) =>
-        `- **${pub.title}** (${pub.role}, ${pub.venue}): ${pub.description}`
+        `- **${pub.title}** (${pub.role}, ${pub.venue}): ${pub.description} ([Paper](${pub.link}))`
     )
     .join("\n");
 
   const patentsBlock = patents
     .map(
       (pat) =>
-        `- **${pat.title}** (${pat.role}, ${pat.status}): ${pat.description}`
+        `- **${pat.title}** (${pat.role}, ${pat.status}): ${pat.description} ([Document](${pat.link}))`
     )
     .join("\n");
 
