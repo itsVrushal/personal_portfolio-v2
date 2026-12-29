@@ -1,9 +1,7 @@
-import { TopBanner } from "@/components/editorial/TopBanner";
 import { Navbar } from "@/components/editorial/Navbar";
 import { AboutSection } from "@/components/editorial/AboutSection";
-import { CacheTelemetryPanel } from "@/components/editorial/CacheTelemetryPanel";
-import { ExperienceSection } from "@/components/editorial/ExperienceSection";
 import { WorkSection } from "@/components/editorial/WorkSection";
+import { ExperienceSection } from "@/components/editorial/ExperienceSection";
 import { ProcessSection } from "@/components/editorial/ProcessSection";
 import { SkillsSection } from "@/components/editorial/SkillsSection";
 import { ContactSection } from "@/components/editorial/ContactSection";
@@ -22,14 +20,12 @@ export default function Home() {
         }}
       />
 
-      <TopBanner />
       <Navbar />
 
       <main className="mx-auto min-h-dvh w-full max-w-[1380px] bg-[var(--bg)] px-4 font-sans text-[var(--ink)] sm:px-6 lg:px-10">
         <AboutSection />
-        <CacheTelemetryPanel />
-        <ExperienceSection />
         <WorkSection />
+        <ExperienceSection />
         <ProcessSection />
         <SkillsSection />
         <ContactSection />

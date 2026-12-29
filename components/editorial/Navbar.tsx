@@ -5,8 +5,8 @@ import { personalInfo } from "@/lib/data";
 
 const NAV_LINKS = [
   { href: "#about", code: "//01", label: "01 About" },
-  { href: "#experience", code: "//02", label: "02 Experience" },
-  { href: "#work", code: "//03", label: "03 Work" },
+  { href: "#work", code: "//02", label: "02 Work" },
+  { href: "#experience", code: "//03", label: "03 Experience" },
   { href: "#process", code: "//04", label: "04 Process" },
   { href: "#skills", code: "//05", label: "05 Skills" },
   { href: "#contact", code: "//06", label: "06 Contact" },
@@ -58,13 +58,6 @@ export function Navbar() {
           >
             {`/${personalInfo.name.split(" ")[0].toLowerCase()}/`}
           </a>
-          <span className="inline-flex items-center gap-1.5 border border-[var(--ink)]/25 px-2 py-0.5 font-mono text-[11px] leading-none text-[var(--ink)]">
-            <span
-              className="inline-block size-1.5 bg-[var(--accent)]"
-              aria-hidden="true"
-            />
-            <span>{"[ available for work ]"}</span>
-          </span>
         </div>
 
         <span

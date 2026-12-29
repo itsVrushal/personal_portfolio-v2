@@ -1,21 +1,42 @@
 import React from "react";
-import { education, experience, patents, publications } from "@/lib/data";
+import { education, experience, publications } from "@/lib/data";
 import { AsciiDivider } from "./AsciiDivider";
 import { PixelPortrait } from "./PixelPortrait";
 
 const METADATA_ITEMS = [
   { label: "DEGREE", value: `B.Tech AI & DS · ${education.cgpa} CGPA` },
   {
-    label: "EXPERIENCE",
-    value: experience.roles.map((r) => r.company).join(" · "),
-  },
-  {
-    label: "PATENT",
-    value: patents[0]?.status ?? "Granted Patent",
+    label: "OPEN SOURCE",
+    value: "OSWorld · PR #681 (Merged)",
   },
   {
     label: "PUBLICATION",
-    value: `${publications[0]?.venue ?? "Springer"} · OSWorld`,
+    value: publications[0]?.venue ?? "Springer (ICRAAI 2023)",
+  },
+  {
+    label: "PATENT",
+    value: "Co-inventor · ZA No. 2025/09833",
+  },
+] as const;
+
+const TOP_PROOF_LINKS = [
+  {
+    tag: "OPEN SOURCE",
+    title: "OSWorld PR #681",
+    subtitle: "GIMP evaluator fixes merged to main",
+    href: "https://github.com/xlang-ai/OSWorld/pull/681",
+  },
+  {
+    tag: "LIVE DEMO",
+    title: "Proof-Sheet",
+    subtitle: "Rust + Leptos compiled to WebAssembly",
+    href: "https://proof--sheet.vercel.app/",
+  },
+  {
+    tag: "LIVE DEMO",
+    title: "Doc Policy Verifier",
+    subtitle: "Python BM25 + DeBERTa NLI claim verifier",
+    href: "https://ai-answer-verifier-from-document-po.vercel.app",
   },
 ] as const;
 
@@ -55,20 +76,49 @@ export function AboutSection() {
             </span>
             ), and I spend most of my time making AI and backend systems faster
             and leaner. Currently at {experience.roles[0]?.company}, I&apos;m
-            learning Rust and building a Business Rules Engine (BRE) while
-            contributing to open source and shipping personal projects.
-            Previously, at {experience.roles[2]?.company} I built multi-agent
-            LangChain routers and MCP servers with Redis semantic caching that
-            cut query latency by{" "}
-            <span className="highlight-sweep bg-[var(--accent)]/15 px-1 font-medium text-[var(--ink)]">
-              801×
-            </span>
-            , and worked on model evaluation and regression pipelines as an{" "}
+            building a Business Rules Engine (BRE) in Rust while contributing to
+            open source and shipping personal projects. Previously, at{" "}
+            {experience.roles[2]?.company} I built multi-agent LangChain routers
+            and MCP servers with Redis semantic caching to cut redundant LLM
+            calls, and worked on model evaluation and regression pipelines as an{" "}
             {experience.roles[1]?.role} at {experience.roles[1]?.company}. Along
-            the way, I&apos;ve co-invented a granted IoT safety patent (
-            {patents[0]?.status}), published in Springer (ICRAAI), and
-            contributed fixes to OSWorld.
+            the way, I&apos;ve co-invented an IoT safety patent (South Africa
+            No. 2025/09833), published in Springer (ICRAAI), and contributed
+            fixes to OSWorld.
           </p>
+
+          <div
+            style={{ animationDelay: "150ms" }}
+            className="animate-fade-in grid grid-cols-1 gap-2.5 sm:grid-cols-3"
+          >
+            {TOP_PROOF_LINKS.map((proof) => (
+              <a
+                key={proof.href}
+                href={proof.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col justify-between border border-[var(--ink)]/25 bg-[var(--surface)] p-3 transition-colors duration-150 hover:border-[var(--accent)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-2"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] font-medium text-[var(--accent)]">
+                    {proof.tag}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="font-mono text-xs text-[var(--muted)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]"
+                  >
+                    {"→"}
+                  </span>
+                </div>
+                <div className="mt-1.5 font-sans text-sm font-semibold text-[var(--ink)]">
+                  {proof.title}
+                </div>
+                <div className="mt-0.5 font-sans text-xs text-[var(--ink)]/75">
+                  {proof.subtitle}
+                </div>
+              </a>
+            ))}
+          </div>
 
           <div
             style={{ animationDelay: "180ms" }}

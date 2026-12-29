@@ -11,7 +11,7 @@ export function ExperienceSection() {
       aria-labelledby="experience-heading"
       className="scroll-mt-16 py-10 sm:py-14"
     >
-      <AsciiDivider label="//02 EXPERIENCE" className="mb-8" />
+      <AsciiDivider label="//03 EXPERIENCE" className="mb-8" />
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
@@ -29,7 +29,7 @@ export function ExperienceSection() {
             </div>
             <p className="mt-3 font-sans text-sm leading-relaxed text-[var(--ink)]/75 text-pretty">
               Systems engineering in Rust, ML evaluation pipelines, and
-              production multi-agent AI infrastructure.
+              multi-agent AI infrastructure.
             </p>
           </FadeIn>
         </div>

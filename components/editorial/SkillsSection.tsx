@@ -1,109 +1,40 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
 import { skills } from "@/lib/data";
 import { AsciiDivider } from "./AsciiDivider";
 import { FadeIn } from "./FadeIn";
 
 interface SkillRow {
   category: string;
-  level: number;
-  maxLevel: number;
-  items: string;
+  items: readonly string[];
 }
 
 const SKILL_ROWS: readonly SkillRow[] = [
   {
     category: "Agentic AI & RAG",
-    level: 9,
-    maxLevel: 10,
-    items: skills.agentic_ai.join(", "),
+    items: skills.agentic_ai,
   },
   {
     category: "Systems & Backend",
-    level: 9,
-    maxLevel: 10,
     items: [
-      ...skills.languages.slice(0, 4),
-      ...skills.databases_vectors.slice(1, 5),
+      ...skills.languages,
+      ...skills.databases_vectors,
       ...skills.backend_networking.slice(0, 3),
-    ].join(", "),
+    ],
   },
   {
     category: "ML & Vision",
-    level: 8,
-    maxLevel: 10,
-    items: skills.ml_vision.join(", "),
+    items: skills.ml_vision,
   },
   {
     category: "Web & Edge Infra",
-    level: 8,
-    maxLevel: 10,
     items: [
       ...skills.web_interfaces,
-      ...skills.mlops_infra.slice(0, 4),
-      ...skills.backend_networking.slice(4, 7),
-    ].join(", "),
+      ...skills.mlops_infra,
+      ...skills.backend_networking.slice(3),
+    ],
   },
 ];
 
-const TARGET_LEVELS = SKILL_ROWS.map((row) => row.level);
-
 export function SkillsSection() {
-  const listRef = useRef<HTMLUListElement>(null);
-  const [filledCounts, setFilledCounts] = useState<number[]>(TARGET_LEVELS);
-
-  useEffect(() => {
-    const el = listRef.current;
-    if (!el) return;
-
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-      return;
-    }
-
-    const rect = el.getBoundingClientRect();
-    if (rect.top <= window.innerHeight * 0.92) {
-      return;
-    }
-
-    setFilledCounts(SKILL_ROWS.map(() => 0));
-    const timers: Array<ReturnType<typeof setTimeout>> = [];
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            observer.disconnect();
-            SKILL_ROWS.forEach((row, rowIndex) => {
-              for (let step = 1; step <= row.level; step += 1) {
-                const timer = setTimeout(() => {
-                  setFilledCounts((prev) => {
-                    const next = [...prev];
-                    next[rowIndex] = step;
-                    return next;
-                  });
-                }, rowIndex * 90 + step * 45);
-                timers.push(timer);
-              }
-            });
-            break;
-          }
-        }
-      },
-      { threshold: 0.15 },
-    );
-
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
-      timers.forEach((t) => clearTimeout(t));
-    };
-  }, []);
-
   return (
     <section
       id="skills"
@@ -125,38 +56,30 @@ export function SkillsSection() {
           </span>
         </div>
 
-        <ul
-          ref={listRef}
-          className="divide-y divide-[var(--ink)]/20 border border-[var(--ink)]/20"
-        >
-          {SKILL_ROWS.map((skill, index) => {
-            const activeCount = filledCounts[index] ?? skill.level;
-            const filled = "█".repeat(activeCount);
-            const empty = "░".repeat(skill.maxLevel - activeCount);
-
-            return (
-              <li
-                key={skill.category}
-                className="grid grid-cols-1 gap-2 p-4 transition-colors duration-150 hover:bg-[var(--ink)]/[0.03] md:grid-cols-[200px_120px_minmax(0,1fr)] md:items-baseline md:gap-6 md:px-5 md:py-4"
+        <ul className="divide-y divide-[var(--ink)]/20 border border-[var(--ink)]/20">
+          {SKILL_ROWS.map((skill) => (
+            <li
+              key={skill.category}
+              className="grid grid-cols-1 gap-3 p-4 transition-colors duration-150 hover:bg-[var(--ink)]/[0.03] md:grid-cols-[220px_minmax(0,1fr)] md:items-baseline md:gap-6 md:px-5 md:py-4"
+            >
+              <span className="font-mono text-sm font-medium text-[var(--ink)]">
+                {skill.category}
+              </span>
+              <ul
+                aria-label={`${skill.category} skills`}
+                className="flex flex-wrap gap-1.5"
               >
-                <div className="flex items-baseline justify-between gap-3 md:contents">
-                  <span className="font-mono text-sm font-medium text-[var(--ink)]">
-                    {skill.category}
-                  </span>
-                  <span
-                    className="font-mono text-sm whitespace-nowrap select-none tabular-nums"
-                    aria-label={`${skill.level} out of ${skill.maxLevel}`}
+                {skill.items.map((item) => (
+                  <li
+                    key={item}
+                    className="border border-[var(--ink)]/20 bg-[var(--surface)] px-2 py-0.5 font-mono text-xs text-[var(--ink)]/85"
                   >
-                    <span className="text-[var(--accent)]">{filled}</span>
-                    <span className="text-[var(--ink)]/25">{empty}</span>
-                  </span>
-                </div>
-                <p className="font-mono text-xs leading-relaxed text-[var(--ink)]/80 text-pretty sm:text-sm">
-                  {skill.items}
-                </p>
-              </li>
-            );
-          })}
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
         </ul>
       </FadeIn>
     </section>
